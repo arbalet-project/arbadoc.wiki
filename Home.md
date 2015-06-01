@@ -3,7 +3,8 @@
 Hi there! You are consulting the Arbalet wiki, the documentation will be concentrated here and should be fully written before the summer!
 
 * Home (you're there)
-* [[Arbalet overview|Arbalet-overview]]
+* [[Arbalet usages]]
+* [[Hardware and Software overview]]
 * [[Build your own]]
 * [[Develop new Arbalet applications]]
 * [[Help, community and support - How can I help?]]
