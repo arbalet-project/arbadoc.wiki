@@ -1,1 +1,10 @@
-Welcome to the arbadoc wiki!
+# Arbalet wiki - Howtos, help, and support 
+
+Hi there! You are consulting the Arbalet wiki, the documentation will be concentrated here and should be fully written before the summer!
+
+* Home (you're there)
+* [[Arbalet overview|Arbalet-overview]]
+* [[Build your own]]
+* [[Develop new Arbalet applications]]
+* [[Help, community and support - How can I help?]]
+* [[Frequently Asked Questions]]
