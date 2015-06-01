@@ -1,4 +1,4 @@
-# Arbalet wiki - Howtos, help, and support 
+### Arbalet wiki - Howtos, help, and support 
 
 Hi there! You are consulting the Arbalet wiki, the documentation will be concentrated here and should be fully written before the summer!
 
@@ -7,5 +7,9 @@ Hi there! You are consulting the Arbalet wiki, the documentation will be concent
 * [[Hardware and Software overview]]
 * [[Build your own]]
 * [[Develop new Arbalet applications]]
-* [[Help, community and support - How can I help?]]
+* [[Help, community and support]]
 * [[Frequently Asked Questions]]
+
+See also...
+* [[The TODO list|https://github.com/arbalet-project/arbadoc/blob/master/TODO.md]]
+
