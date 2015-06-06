@@ -28,7 +28,7 @@ This the Arbalet wiki, the documentation will be concentrated here and should be
 * [[Arbalet usages]]
 * [[Hardware and Software overview]]
 * [[Build your own]]
-* [[Develop new Arbalet applications]]
+* [[Software tutorials]]
 * [[Help, community and support]]
 * [[Frequently Asked Questions]]
 
