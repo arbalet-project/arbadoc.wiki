@@ -3,8 +3,75 @@
 In this step, we will get familiar with the Arbalet software environment. Although this step generally occurs after having built the table, there is no obligation since the table can be simulated. So if you're still hesitating to buy the components or are waiting for your electronic order to be shipped you can also follow this software guide and start executing applications in simulation. 
 
 ## Software requirements
-As we write this guide, Linux is the only tested and approved OS. But Windows should be tested soon coming with minor developments to make the sdk compatible.
+As we write this guide, Linux is the only tested and approved OS. But Windows should be tested soon coming with minor developments to make the SDK compatible. If you haven't chosen a Linux distribution yet, Debian-based distros (Ubuntu, Linux Mint, Raspbian for Raspberry, and others) are generally a good choice for a simpler use and a tremendous community for support. Otherwise you already-installed distro will be just fine.
 
-## My hardware is now configured, how to create a new Arbalet app?
-The arbasdk provides all you need to send colors to your table, the ipython notebook folder (arbasdk/notebooks/) is a good start to get familiar with the Arbalet API.
-The next step will be to have a look to the _Arbapp_ interface, from which you should inherit to implement most of your applications. You'll get everything in less than 1 hour and start writing your app quickly.
+We are currently testing Raspberry Pi. Most applications work well on a RPi 2, with some minor computing power issues. Suggestions around simplifying the SDK implementation to make it less CPU time consuming are open! The `Arbapixel` class has been already much simplified in that sense, another tracks would be to avoid threads that cannot benefit from multiple CPUs in python.
+
+Before you start you must be familiar with basic use of the console/terminal of your distro (opening a prompt, typing commands, executing a python script, changing the current directory).
+
+## Install the SDK
+Start by cloning (or better, forking and cloning your own fork) the repos, open a terminal and type:
+```
+~ $ mkdir Arbalet && cd Arbalet
+~/Arbalet $ git clone https://github.com/arbalet-project/arbasdk.git
+~/Arbalet $ git clone https://github.com/arbalet-project/arbapps.git
+~/Arbalet $ git clone https://github.com/arbalet-project/arbadoc.git
+```
+
+Then go to the sdk and install it as well as all its dependencies with `pip`:
+```
+~/Arbalet $ cd arbasdk
+~/Arbalet/arbasdk $ sudo python setup.py install # You will be asked for your password to install these packages)
+```
+If `pip` ends with an error, (ask for help)[Help, community and support], otherwise the SDK is installed on your computer you're ready.
+
+## Execute existing applications
+Leave the `arbasdk` directory to go to the `arbapps` workspace now. All applications are executable from there and must be created there:
+```
+~/Arbalet/arbasdk $ cd ../arbapps
+```
+Now let's talk about some common elements of all Arbalet applications.
+
+### Files hierarchy
+They have their own folder each, with the main executable (inheriting from `Arbapp` we'll see that later on) easily distinguishable from other files or libs. Inside his app folder the developer is free to choose everything else (files, modules, included libraries, ...).
+
+### Arguments
+Arbalet apps can be passed arguments, specific to this app or common to all apps. The latest are:
+* `--hardware` or `-w`: This will cause the SDK trying to connect to the physical table. Pass this argument if your laptop is  directly connected to the table via USB.
+* `--no_gui` or `-ng`: By default a simulated view of the table displays on screen, whether you are connected to the physical table or not. If you do not want such simulation, pass this argument. This is useful to save CPU time or when running headless.
+
+The following are common to all apps but less often used:
+* `--config` or `-c`: If you have built a custom table you need to tell the SDK how your table geometry is with a config file. Give a file name to this argument if you do not want to use the default 150 pixels table.
+* `--brightness` or `-b`: Attenuate the table brightness. In the dark full brightness (`-b 1.0`) may be aggressive for our poor eyes, pass a float like `-b 0.15` to decrease luminosity. This may crenelate the colors and produce visible defaults. 
+* `--server` or `-s`: This argument allow to stream the display over the network to an `Arbaserver` instance running on another laptop that is itself connected to the table. Example: A Raspberry Pi running the `Arbaserver` app is connected to the table and to your network switch. Several clients can connect to the RPi using its IP address `--server 192.168.0.11`` to share the table. `Arbaserver` is yet experimental`.
+* `--factor_sim` or `-f`: This argument specify the size of the simulated table. This is the size of a side of a single pixel. Default = 30.
+
+For applications needing an input file (input video, song, text file, and so on), it is generally good to use the `--input` and `-i` flags. 
+
+Try now to execute the applications you want with the arguments you want, some examples:
+* `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py` with no argument will execute a swipe color animation in simulation only
+* This app accepts a `-t` argument to specific the type of animation, try for instance `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py -t flashes`
+* `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py -t gender -w -ng` will display the app with another type called `gender` to the table with no simulation view.
+* To get the list of accepted arguments add `-h`: `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py -h`
+
+Other examples:
+* Open the Tetris (currently only playable with a connected joystick, keyboard support to come soon): `~/Arbalet/arbapps/ $ ./Tetris/Tetris.py`
+* Download or generate a wave file and play it on the table with the musical spectrum analyser:
+`~/Arbalet/arbapps/ $ ./SpectrumAnalyser/SpectrumAnalyser.py -i my_music.wav`
+* Download any video and see if it gives nice color effects when played on the table with the pixeliser:
+`~/Arbalet/arbapps/ $ ./Pixeliser/Pixeliser.py -i my_video.mp4`
+* Wanna play to *Guitar Hero* on your Arbalet table? Play to *Lights Hero*, hold your keyboard as a guitar and press keys F1 to F5 when notes are coming to the bumps (based on [*Frets on fire*](http://en.wikipedia.org/wiki/Frets_on_Fire):
+`~/Arbalet/arbapps/ $ ./LightsHero/LightsHero.py`
+
+## Now I want to create my app...
+To get familiar to the SDK, start by following the 3 basic tutorials. The tutorials are [interactive python notebooks](http://ipython.org/notebook.html) you could follow them online with the links below and copy/paste cells into an ipython session but you should instead go to the `arbadoc` repo that you have cloned and start a notebook session from there (on Debian-based distros you might have to install the `ipython-notebook` package first). In short:
+```
+~ $ sudo apt-get install ipython-notebooks
+~ $ cd Arbalet/arbadoc/notebooks
+~/Arbalet/arbadoc/notebooks $ ipython notebook
+# Your browser should automatically open, click on the first tutorial
+```
+
+* [1. Getting started](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/1.getting_started.ipynb)
+* [2. Pixels, size and colors](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/2.pixels_size_and_colors.ipynb)
+* [3. Create an Arbapp](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/3.create_an_arbapp.ipynb)
