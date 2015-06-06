@@ -33,10 +33,6 @@ At the time the first version of this wiki is written, the SDK has only been tes
 The default Arbalet geometry is 15 lines x 10 columns (= 150 pixels) over a 50x50cm table, but you may want to create a bigger table with 300, 450, 600, or even more pixels. Also, your wiring may be different than the default one.
 In those cases you will need to write a new config file (no worries, this will be only 20 minutes long). Config files are stored in the arbasdk/config/ folder, they describe the physical characteristics of your table. Whatever your size is, all Arbalet apps will scale to your table. [Documentation to come]
 
-## My hardware is now configured, how to create a new Arbalet app?
-The arbasdk provides all you need to send colors to your table, the ipython notebook folder (arbasdk/notebooks/) is a good start to get familiar with the Arbalet API.
-The next step will be to have a look to the _Arbapp_ interface, from which you should inherit to implement most of your applications. You'll get everything in less than 1 hour and start writing your app quickly.
-
 ### Sound, joysticks and sensors
 Light effects are even better when associated to sounds and music, although there is no default way to play sound with Arbalet, using a Raspberry pi will allow you to plug speakers and integrate them to your table. USB joysticks, keyboards and sensors may also be plugged to the Pi, and advanced users can use its GPIO to plug non-USB devices to Arbalet. There is no Arbalet-specific hardware or software interface to control sound joysticks and sensors, you can use the _pygame_ module to access the first two, or more generally the python lib provided by the manufacturer of your device.
 
