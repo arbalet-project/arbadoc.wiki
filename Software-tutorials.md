@@ -9,6 +9,24 @@ We are currently testing Raspberry Pi. Most applications work well on a RPi 2, w
 
 Before you start you must be familiar with basic use of the console/terminal of your distro (opening a prompt, typing commands, executing a python script, changing the current directory).
 
+## OS-specific preliminaries
+### Linux
+The only officially tested Linux platforms are: Ubuntu 14.04 x64, Linux Mint x64 but installation should go well for all other Linux platforms.
+On Debian-based systems:
+```
+sudo apt-get install git 
+```
+
+### Windows
+Windows requires a bunch of tools to be manually installed, please download and install:
+- [Python 2.7](https://www.python.org/downloads/release/python-2710): Select all features (the `Will be installed on local hard drive` option for all of them), including `Add Python to PATH`
+- [git](https://git-scm.com/download/win): in `Line ending conventions` choose `Checkout Windows style and commit Unix style`
+- [VC++ for Python](http://aka.ms/vcpython27)
+- [pycharm](https://www.jetbrains.com/pycharm/download/), not compulsory, but a nice (and free) Python IDE.
+
+### MacOS
+> Yet to be tested and written
+
 ## Install the SDK
 Start by cloning (or better, forking and cloning your own fork) the repos, open a terminal and type:
 ```
@@ -23,7 +41,10 @@ Then go to the sdk and install it as well as all its dependencies with `pip`:
 ~/Arbalet $ cd arbasdk
 ~/Arbalet/arbasdk $ sudo python setup.py install # You will be asked for your password to install these packages)
 ```
-If `pip` ends with an error, (ask for help)[Help, community and support], otherwise the SDK is installed on your computer you're ready.
+> : 'ascii' codec can't encode character u'\xe9' in position 16: ordinal not in range(128)
+In case of `UnicodeEncodeError` make sure your session name does not contain anything but ASCII chars, setuptools doesn't like non-ASCII that much.
+
+If `pip` ends with another error, (ask for help)[Help, community and support], otherwise the SDK is installed on your computer you're ready.
 
 ## Execute existing applications
 Leave the `arbasdk` directory to go to the `arbapps` workspace now. All applications are executable from there and must be created there:
