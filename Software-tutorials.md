@@ -21,7 +21,8 @@ sudo apt-get install git
 Windows requires a bunch of tools to be manually installed, please download and install:
 - [Python 2.7](https://www.python.org/downloads/release/python-2710): Select all features (the `Will be installed on local hard drive` option for all of them), including `Add Python to PATH`
 - [git](https://git-scm.com/download/win): in `Line ending conventions` choose `Checkout Windows style and commit Unix style`
-- [VC++ for Python](http://aka.ms/vcpython27)
+- [pygame](http://www.pygame.org/download.shtml) for python 2.7
+- [PyAudio](https://people.csail.mit.edu/hubert/pyaudio/) for python 2.7
 - [pycharm](https://www.jetbrains.com/pycharm/download/), not compulsory, but a nice (and free) Python IDE.
 
 ### MacOS
