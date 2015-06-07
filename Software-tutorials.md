@@ -19,11 +19,16 @@ sudo apt-get install git
 
 ### Windows
 Windows requires a bunch of tools to be manually installed, please download and install:
-- [Python 2.7](https://www.python.org/downloads/release/python-2710): Select all features (the `Will be installed on local hard drive` option for all of them), including `Add Python to PATH`
+- [Python 2.7](http://www.activestate.com/activepython/downloads): You should should a 32bit version of python since the package python/SDL/pygame seems not yet compatible with 64bit. Or try a 64bit pipeline at your own risk, a sign of incompatibility could be an ImportError or any error related to a DLL at runtime.
 - [git](https://git-scm.com/download/win): in `Line ending conventions` choose `Checkout Windows style and commit Unix style`
 - [pygame](http://www.pygame.org/download.shtml) for python 2.7
 - [PyAudio](https://people.csail.mit.edu/hubert/pyaudio/) for python 2.7
+- [The Arduino package for Windows](http://www.arduino.cc/en/Main/Software) IDE + drivers: After installing make sure that the device manager does not report that the device has no assigned driver. Not compuslory if you intend to run programs in simulation only without the `--hardware` flag.
 - [pycharm](https://www.jetbrains.com/pycharm/download/), not compulsory, but a nice (and free) Python IDE.
+
+Then open your `git scm` prompt, and you can git clone the repositories to your desired directory.
+
+**Note**: numpy is a dependency but has no binaries for Windows. It's currently volontarily omitted in the setup.py dependencies to avoid pip to fail. Arbalet apps that use numpy will not run.
 
 ### MacOS
 > Yet to be tested and written
@@ -42,10 +47,11 @@ Then go to the sdk and install it as well as all its dependencies with `pip`:
 ~/Arbalet $ cd arbasdk
 ~/Arbalet/arbasdk $ sudo python setup.py install # You will be asked for your password to install these packages)
 ```
+### Issues during installation of the SDK
 > : 'ascii' codec can't encode character u'\xe9' in position 16: ordinal not in range(128)
 In case of `UnicodeEncodeError` make sure your session name does not contain anything but ASCII chars, setuptools doesn't like non-ASCII that much.
 
-If `pip` ends with another error, (ask for help)[Help, community and support], otherwise the SDK is installed on your computer you're ready.
+If `pip` ends with another error, [ask for help](Help, community and support), otherwise the SDK is installed on your computer you're ready.
 
 ## Execute existing applications
 Leave the `arbasdk` directory to go to the `arbapps` workspace now. All applications are executable from there and must be created there:
