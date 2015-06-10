@@ -1,4 +1,4 @@
-## Arbalet wiki - Howtos, help, and support 
+![Arbalet LED table](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/graphical_elements/header.png)
 ### Introduction
 Arbalet is an ARduino-BAsed LED Table, a plane surface filled with several hundreds of coloured square lights designed for Education, Geeks, and Pleasure. With its limited number of pixels, Arbalet brings our old 80 arcad games back into fashion through a modern, classy, and hackable device.
 
@@ -9,6 +9,8 @@ Below are some pictures and apps already developed:
 * [Lights Hero, clone of Guitar Hero based on Frets On Fire](https://github.com/arbalet-project/arbadoc/blob/master//pics/lights_hero.jpg?raw=1)
 * [A Musical spectrum analyser](https://github.com/arbalet-project/arbadoc/blob/master//pics/spectrum_analyser.jpg?raw=1)
 * [Video of the traditional Tetris game](https://github.com/arbalet-project/arbadoc/blob/master//pics/tetris.mp4?raw=1)
+
+The project has just started and is looking for beta-testers and passionate makers, to keep in touch: [![Follow @arbalet_project on Twitter](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/graphical_elements/twitter.png)](https://twitter.com/arbalet_project)
 
 ### Repositories
 Arbalet is organized around 3 git repositories:
