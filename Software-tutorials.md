@@ -71,7 +71,7 @@ Arbalet apps can be passed arguments, specific to this app or common to all apps
 The following are common to all apps but less often used:
 * `--config` or `-c`: If you have built a custom table you need to tell the SDK how your table geometry is with a config file. Give a file name to this argument if you do not want to use the default 150 pixels table.
 * `--brightness` or `-b`: Attenuate the table brightness. In the dark full brightness (`-b 1.0`) may be aggressive for our poor eyes, pass a float like `-b 0.15` to decrease luminosity. This may crenelate the colors and produce visible defaults. 
-* `--server` or `-s`: This argument allow to stream the display over the network to an `Arbaserver` instance running on another laptop that is itself connected to the table. Example: A Raspberry Pi running the `Arbaserver` app is connected to the table and to your network switch. Several clients can connect to the RPi using its IP address `--server 192.168.0.11`` to share the table. `Arbaserver` is yet experimental`.
+* `--server` or `-s`: This argument allow to stream the display over the network to an `Arbaserver` instance running on another laptop that is itself connected to the table. Example: A Raspberry Pi running the `Arbaserver` app is connected to the table and to your network switch. Several clients can connect to the RPi using its IP address `--server 192.168.0.11` to share the table. `Arbaserver` is yet experimental, currently several clients will end up to bad results.
 * `--factor_sim` or `-f`: This argument specify the size of the simulated table. This is the size of a side of a single pixel. Default = 30.
 
 For applications needing an input file (input video, song, text file, and so on), it is generally good to use the `--input` and `-i` flags. 
@@ -92,13 +92,18 @@ Other examples:
 `~/Arbalet/arbapps/ $ ./LightsHero/LightsHero.py`
 
 ## Now I want to create my app...
-To get familiar to the SDK, start by following the 3 basic tutorials. The tutorials are [interactive python notebooks](http://ipython.org/notebook.html) you could follow them online with the links below and copy/paste cells into an ipython session but you should instead go to the `arbadoc` repo that you have cloned and start a notebook session from there (on Debian-based distros you might have to install the `ipython-notebook` package first). In short:
+To summarize the SDK in 200 words, say that a *model* is a screenshot of the table at some time, a 2D matrix giving the color of each pixel called `Arbapixel`. In reality `Arbapixel` designates more a color than a pixel, beca sue it does not know it position in the grid, only the model does. But `Arbapixel` describes colors from a string or a RGB tuple, and allow to sum/multiply them. Arbalet applications are seen as individual executables, that can be scheduled with the program `Arbaloop`. Most of them inherit from the `Arbapp` class that provides everything you need to communicate with the table or the simulation. Including an `Arbamodel` that you must fill each time you need an update. This is only the visible part. Behind the curtain an isntance of `Arbapp` also owns an `Arbalet` instance, an object that only splits data to the simulator and/or the hardware. The simulator is `Arbasim` and connection to the hardware is made by `Arbalink`, that encodes the model into a 1D vector according to a configuration file describing the table, its number of pixels and their disposition.
+
+(A drawing would be nice here)
+
+To get familiar to the SDK, start by following the 3 basic tutorials. The tutorials are [interactive python notebooks](http://ipython.org/notebook.html) you could follow them online with the links below and copy/paste cells into an ipython session but you should instead go to the `arbadoc` repo that you have cloned and start a notebook session from there. In short:
 ```
 ~ $ sudo apt-get install ipython-notebooks
 ~ $ cd Arbalet/arbadoc/notebooks
 ~/Arbalet/arbadoc/notebooks $ ipython notebook
 # Your browser should automatically open, click on the first tutorial
 ```
+We start by using Arbalet in an interactive ipython session that helps to understand all these classes presented here above, only after we package our app into an `Arbapp`.
 
 * [1. Getting started](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/1.getting_started.ipynb)
 * [2. Pixels, size and colors](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/2.pixels_size_and_colors.ipynb)
