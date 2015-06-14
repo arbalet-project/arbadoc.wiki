@@ -35,5 +35,14 @@ This the Arbalet wiki, the documentation will be concentrated here and should be
 * [[Frequently Asked Questions]]
 
 See also...
-* [[The TODO list|https://github.com/arbalet-project/arbadoc/blob/master/TODO.md]]
+* [[TODO list]]: Known bugs, future improvements and features
+* [[Ideas of applications]]: You want to code your own app but need inspiration
+* [[Projets d'amélioration]] (french page): Projects for students or makers
+
+# Useful related links
+* [Open source bench homemade with palettes](http://xuv.be/uH-bench-open-source-public-bench.html)
+
+
+
+
 
