@@ -14,7 +14,7 @@ Before you start you must be familiar with basic use of the console/terminal of 
 The only officially tested Linux platforms are: Ubuntu 14.04 x64, Linux Mint x64 but installation should go well for all other Linux platforms.
 On Debian-based systems:
 ```
-sudo apt-get install git 
+sudo apt-get install git python2.7 ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-pyaudio 
 ```
 
 ### Windows
