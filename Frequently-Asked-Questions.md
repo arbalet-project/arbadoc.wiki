@@ -30,5 +30,21 @@ If the community is interested in other API's the project may evolve, but as for
 
 If your only motivation is to use a faster language for a high refresh rate then the Arbalet software SDK is not made for you. You should program directly the Arduino microcontroller itself or any SoC without Operating System. But interface to the rest of the world (cloud data, joysticks, libraries) will be lower level and less easy.
 
+## Why don't you program your apps directly on Arduino in processing language?
+### Reason #1: Because Python libraries are (almost) infinite
+Think about how you would read a joystick, a keyboard, a leap motion or a kinect with an Arduino, how you would compute a fast Fourier transform, and so on... You'll find handmade Arduino libraries for each of these features, but generally specific to a special hardware setup for a specific project, that may not work with yours. While Python modules are already generic and robust.
+
+### Reason #2: Because it's less easily open to the world
+Willing to download data from Internet? Willing to receive and decode a JSON stream? Connection to the external world is immediate with Python. It is doable for sure on Arduino, but you will take more time doing hand parsing, with bugs and limitations, while smart people already did that for you in a robust way in some python module.
+
+### Reason #3: Because simulate a big Arduino-only hardware is... complex
+The Python SDK comes with a simulator, don't forget it. You may want to simulate your crazy 1200 pixels surface before spending money.
+
+### Reason #4: Because Arbalet is not only a LED table, but also a development platform
+Remember that Arbalet is not only a LED table, but also a development platform, don't think about a specific usage, a game, a musical spectrum analyser or anything else, just consider that one day, you may need to do some crazy thing and will want to concentrate on the content and not the style/low-level stuff.
+
+In that sense, you might also render things that are hard to compute and need a powerful computer.
+
 ## How can I contact you?
-Send an e-mail with what you find on my [Github profile](https://github.com/ymollard)
+If your question is related to the project you should instead publish it on [twitter](https://twitter.com/arbalet_project) so that it's open for everyone.
+If this is really intended for the creator of the project, send an e-mail with what you find on my [Github profile](https://github.com/ymollard).
