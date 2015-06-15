@@ -34,10 +34,20 @@ Arbalet se cantonne pour l'instant à de petits pixels. L'idée de cette proposi
 
 Côté logiciel, un système de groupage de pixels tel qu'il est déjà décrit dans la TODO list devrait permettre d'adresser correctement un tel montage avec des rubans adressables.
 
-##4. Connexion au langage visual Snap! [**informatique**]
+##4. Arbalet for Education
+
+
+###4a. Connexion au langage visual Snap! [**informatique**]
 La programmation Python étant inaccessible pour un jeune public, le module Arbasnap est dédié à créer une interface plus haut niveau pour programmer Arbalet avec le lange de programmation visuel Snap!. Mais l'implémentation Arbasnap actuelle est très basique, et ne permet exclusivement que de spécifier la couleur d'un unique pixel. Le sujet vise à enrichir l'interface Snap! pour lui inclure des primitives de dessin (par ex dessiner un cercle de couleur C, de centre X, Y et de rayon R, une ligne, un rectangle, etc), voire d'exécuter des actions concurrentes. Snap! possède la notion de "sprite", un avatar qu'on fait bouger à l'écran (avancer, tourner, détecter les collisions, etc) lors de la séance de programmation, il serait très intéressant que les précédentes primitives de dessins soient vues comme un sprite Snap!.
 
 L'objectif, par exemple, serait de pouvoir programmer un jeu simple (style pong ou casse-brique), à l'aide d'une quarantaine ou cinquantaine de blocs Snap! à définir.
+
+### 4b. Serveur réseau et son interface graphique Python [informatique]
+Arbaserver permet de transférer un flux d'image Arbalet sur le réseau local, retranscrits en listes JSON sur un modèle publieur/souscripteur de la bibliothèque réseau haut niveau [ZMQ](http://zeromq.org/). La version actuelle d'Arbaserver ne permet pas de connecter plusieurs clients à la fois, qui génère une concurrence d'accès au matériel et donc un comportement erratique. Cette proposition de projet vise à améliorer Arbaserver pour qu'il permette de recevoir tous les flux de clients et de sélectionner celui qui est effectivement transmis au matériel.
+
+Le serveur doit posséder une interface en ligne de commande, qui s'actualise à chaque nouvelle connexion/déconnexion d'un client (qui seront très fréquentes pendant que les clients déboguent et testent leur application), et doit permettre d'en sélectionner un précis. Sa surcouche graphique, dont la technologie est à choisir (pygame, kivy, etc...),  serait par exemple à destination d'un professeur qui observe le rendu graphique des programmes de ses élèves en projets.
+
+Plus intéressant encore, le code Python en cours d'élaboration, peut également être transmis sur le réseau et accessible au serveur, via un plug-in intégré à un IDE Python dont l'API permettrait ce fonctionnement.
 
 ##5. R&D autour d'un écran TFT additionnel [**électronique/informatique**]
 La matrice de LEDs Arbalet permet en théorie d'afficher du texte en le faisant défiler. Cette fonctionnalité est prévue dans la TODO list logicielle. Cependant en pratique, un petit écran TFT additionnel permettrait d'afficher directement des informations annexes au programme (consignes d'un jeu, score, ou explication sur la visualisation lumineuse en cours).
@@ -47,3 +57,12 @@ Côté logiciel, la présence ou non d'un écran doit être décrite dans le fic
 Il sera nécessaire de prendre soin au préalable, de faire toutes les recherches documentaires nécessaires afin d'utiliser les technologies les plus compatibles possibles. Il ne s'agit pas d'imposer un type d'écran précis mais d'être autant générique que possible (dans la limite du raisonnable). S'il existe un protocole bas niveau plus standard que les autres pour parler avec un écran TFT, celui-ci doit être préféré. Arbalink est toujours le thread qui aura pour rôle de transformer le modèle haut niveau en éléments acceptables pour le protocole bas niveau accordement au fichier de configuration, tout comme Arbalink transforme déjà une matrice en adresses linéaires).
 
 L'écran TFT peut, tout comme la matrice de LEDs être simulé (simulation active par défaut sauf paramètre -ng). Dans ce cas la valeur du texte sera directement superposée à la matrice de LED simulée, similairement à l'état de la simulation [running].
+
+## 6. Examples de support multilanguage [informatique, projet court]
+Le SDK Arbalet est en Python 2.7. Chaque développeur ayant généralement un language favori, il est important d'assurer une compatibilité avec d'autres languages, quitte à perdre de la performance. Un début de mode client/serveur est déjà possible via l'interface publieur/souscripteur de [ZMQ](http://zeromq.org/) et implémenté via l'application Arbaserver et la classe Arbaclient. Pour assurer un support multilangages, il est possible d'exécuter Arbaserver écrit en Python et de lui connecter un client écrit en X Y ou Z qui transmet le modèle au serveur en JSON. Les seules conditions pour que cela fonctionne sont que :
+* Le client soit capable d'encoder un flux JSON. Ce qui, au mieux, existe forcément dans une bibliothèque pour ce language ou au pire, s'encode facilement à la main en composant une unique chaîne de caractères.
+* Le client dispose d'un publieur compatible avec ZMQ. Etant donné le nombre conséquent de languages avec lesquels ZMQ est compatibles, cela laisse un énorme choix.
+
+Le projet consiste à développer plusieurs petits clients triviaux (exemple : affichage de la roue des couleurs) dans des languages différents. Java, C++, Julia, Ruby, C#, ... le but est de fournir un petit ensemble de clients bien différents pour illustrer comment assurer la compatibilité avec d'autres languages.
+
+Ce projet peut être très court, à partir de 1 mois.
