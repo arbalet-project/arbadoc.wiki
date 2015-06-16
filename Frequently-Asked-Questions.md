@@ -30,6 +30,16 @@ If the community is interested in other API's the project may evolve, but as for
 
 If your only motivation is to use a faster language for a high refresh rate then the Arbalet software SDK is not made for you. You should program directly the Arduino microcontroller itself or any SoC without Operating System. But interface to the rest of the world (cloud data, joysticks, libraries) will be lower level and less easy.
 
+## Isn't Arbalet just a very low resolution flat screen?
+Apart from producing brighter light, functionally speaking, Arbalet's grid could be just a LED monitor integrated in some furniture.
+This remark raises two points:
+* Decreasing the pixel size would end up to a resolution and  
+
+Besides, some other home made fun coffee tables have an integrated screen
+charm
+progr 
+A better question is to ask where is the limit between a LED grid and a LED monitor. The charm of this device are its big pixels, several centimetres long. Decreasing there size indeed wouldn't make sense, you would basically embed a screen into a furniture.
+
 ## Why don't you program your apps directly on Arduino in processing language?
 ### Reason #1: Because Python libraries are (almost) infinite
 Think about how you would read a joystick, a keyboard, a leap motion or a kinect with an Arduino, how you would compute a fast Fourier transform, and so on... You'll find handmade Arduino libraries for each of these features, but generally specific to a special hardware setup for a specific project, that may not work with yours. While Python modules are already generic and robust.
