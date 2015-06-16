@@ -30,6 +30,13 @@ If the community is interested in other API's the project may evolve, but as for
 
 If your only motivation is to use a faster language for a high refresh rate then the Arbalet software SDK is not made for you. You should program directly the Arduino microcontroller itself or any SoC without Operating System. But interface to the rest of the world (cloud data, joysticks, libraries) will be lower level and less easy.
 
+## Isn't Arbalet just a very low resolution flat screen?
+This remark could be split in 2 more precise remarks:
+* "*Decreasing the pixels size would end up to a higher resolution*": The charm of this device and its identity are its big pixels, several centimetres long, recalling arcad games. Decreasing their size doesn't make sense, you would basically just integrate a standard PC in a furniture. Using big pixels also influences the way your program your device. Some hundreds or even thousands of pixels are programmable one-by-one, while programming 2 millions of them (Full HD) would require a higher graphical layer to rely on.
+* "*A high resolution screen can simulate a low-resolution surface, the pixels would be even smoother*": This is exactly what Arbasim does. Whatever your electronics is, in the end your apps only care about big pixels and still rely on the same software library powered by the same essence: a pixelised world. A special Arbalink could be dedicated to this type of usage, instead of sending the colors to the strip through serial, it would print a full screen image on a monitor. By doing that you would just remove some DIYbility to your device, but it could also be your way to customize Arbalet somehow.
+
+A better question would be where is the limit between a LED grid and a LED monitor? But answers differ...
+
 ## Why don't you program your apps directly on Arduino in processing language?
 ### Reason #1: Because Python libraries are (almost) infinite
 Think about how you would read a joystick, a keyboard, a leap motion or a kinect with an Arduino, how you would compute a fast Fourier transform, and so on... You'll find handmade Arduino libraries for each of these features, but generally specific to a special hardware setup for a specific project, that may not work with yours. While Python modules are already generic and robust.
