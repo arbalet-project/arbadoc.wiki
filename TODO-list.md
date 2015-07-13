@@ -1,13 +1,14 @@
 # TODO list
 ## Bugs and Issues
 * [Hardware]  Even when not driven, the blue color is never really stable and flashes somehow:
-* [Software][Arbasim] Some pygame/pulseaudio thread burns the CPU ([Mint bug report](https://bugs.launchpad.net/linuxmint/+bug/1451614))
+* [Software][Arbasim] Some pygame/pulseaudio thread burns the CPU ([Mint bug report](https://bugs.launchpad.net/linuxmint/+bug/1451614)) bug spotted in Mint 17 Qiana + Ubuntu 14.04
 * [arbasdk setup.py] cv2 dependency: installable via pip?
-* [Tetris] some touchdowns are detected abnormally in the middle/corner of the grid and not cancelled
 * [Arbaloop] In some rare cases, it refuses to take into account SIGTERM (the same pygame bug again...?)
 
 ## Missing features
 ### High priority and/or short-term
+* [Wiki] Clean/easy installation procedures with a fresh install of each OS.
+* [Arbachar/Arbatext] Think about integrating text display inside the SDK
 * [Software] Centralize X11 events in a shared class of the SDK for non-graphical applications, cf commit 8f9944786315db74180b7f81ca24f062ac18ad4d
 * [Arbapp] Allow apps to fade down when receiving SIGTERM or a custom signal SIGUSR1 for smooth loops with Arbaloop
 * [ColorDemo] Include a step-by-step generator that does not "floatize" colors to avoid crenelating dark colors like [10, 10,0] (+ apply to the --brightness arg somehow?)
@@ -22,12 +23,14 @@
 * [Hardware] Add a small TFT screen to display scores and user instructions
 * [Spectrum Analyser] compute the max level (= the divider) to scale automatically to weak or loud musics
 * [Spectrum Analyser] Add a generic multiformat support (on-the-fly sampling in wave?) and/or plugins for vlc to send music to the table and/or direct analysis from a micro 
+* [Software] High-level graphical designer, such as (stickaz studio)[http://www.stickaz.com/fr/studio] to draw arbamodels and even animate them without Python code. 
 
 ## Documentation and community
 * IRC channel #arbalet
 * Write the "Build your own" wiki page and drawings, some clues for drawings: [Inkscape tracing module 3D->SVG](http://tavmjong.free.fr/INKSCAPE/MANUAL/html/Trace.html)
 
 # Done
+* [Tetris] some touchdowns are detected abnormally in the middle/corner of the grid and not cancelled [dea8468e5f290ca83c55ac8da8846843dd9c2b45]
 * [Arbapixel] Save CPU and memory time for operators __mul__ and other [ae02df5fb5a5d8a7d1c0065ce583cf7abe91a108 Could probably do even better]
 * [Software] Arbapp: using only the embedded model can lead to some unexpected behaviours when it is currently filled but not yet ready it can be pushed to the table anyway: solution = lock? [b04029fdc14fa486280fe43b79950cdfe267337b]
 * [All apps, especially CDemo] The use of time.sleep() in control loops is **very** sensitive to CPU speed, better control loop? [Example](https://github.com/ros/ros_comm/blob/indigo-devel/clients/rospy/src/rospy/timer.py) [1b24df1aaeb669296befadd9681b788f17e4edb9]
