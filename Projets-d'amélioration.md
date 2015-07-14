@@ -58,7 +58,30 @@ Il sera nécessaire de prendre soin au préalable, de faire toutes les recherche
 
 L'écran TFT peut, tout comme la matrice de LEDs être simulé (simulation active par défaut sauf paramètre -ng). Dans ce cas la valeur du texte sera directement superposée à la matrice de LED simulée, similairement à l'état de la simulation [running].
 
-## 6. Examples de support multilanguage [informatique, projet court]
+## 6. Arbalet multiforme [informatique]
+Une surface plane et rectangulaire c'est bien mais assez commun. Pourquoi ne pas profiter de la flexibilité des rubans à LEDs pour créer des surfaces Arbalet (qui ne seront donc plus des tables) aux formes incongrues ?
+
+Le modèle *Arbamodel* doit évoluer, et être typé, tout comme la classe Application *Arbapp* qui doit d'adapter à la forme du modèle lorsque c'est possible ou bien refuser de fonctionner sur des formes non adaptées.
+
+Voici un début de réflexion : les modèles "plat rectangulaire", "plat quelconque", "circulaire", "cubique" devraient permettre de couvrir un bon nombre d'applications.
+Arbamodel.type = [FLAT_RECTANGULAR, FLAT_ANY, CIRCULAR, CUBIC]
+
+### Modèle plat rectangulaire `FLAT_RECTANGULAR`
+C'est le modèle actuel et qui doit rester le modèle par défaut, le plus simple à utiliser.
+
+### Modèle plat quelconque `FLAT_ANY`
+Ce modèle est toujours plat, mais plus rectangulaire. L'idée est de proposer dans ce cas deux interfaces de remplissage du modèle :
+* Par son plus grand rectangle circonscrit, avec une propriété pour chaque pixel qui indique s'il existe ou non. 
+* Par son plus grand rectangle inclus, ce qui permettra aux applications non adaptées aux formes quelconques de fonctionner malgré tout
+
+### Modèle circulaire `CIRCULAR`
+Le modèle circulaire doit pouvoir être parcouru par des coordonnées polaires, mais à titre occasionnel seulement. Si une table circulaire laisse suggérer un modèle circulaire, certaines applications (e.g. Tetris) préféreront certainement un modèle plat quelconque.
+
+### Modèle cubique `CUBIC`
+Le modèle cubique permet d'adresser une Arbalet cubique à 5 ou 6 faces. L'intérieur du cube [peut être](https://www.youtube.com/watch?v=3K8i0JQzx2w) ou ne pas être rempli de pixels. 
+
+
+## 7. Examples de support multilanguage [informatique, projet court]
 Le SDK Arbalet est en Python 2.7. Chaque développeur ayant généralement un language favori, il est important d'assurer une compatibilité avec d'autres languages, quitte à perdre de la performance. Un début de mode client/serveur est déjà possible via l'interface publieur/souscripteur de [ZMQ](http://zeromq.org/) et implémenté via l'application Arbaserver et la classe Arbaclient. Pour assurer un support multilangages, il est possible d'exécuter Arbaserver écrit en Python et de lui connecter un client écrit en X Y ou Z qui transmet le modèle au serveur en JSON. Les seules conditions pour que cela fonctionne sont que :
 * Le client soit capable d'encoder un flux JSON. Ce qui, au mieux, existe forcément dans une bibliothèque pour ce language ou au pire, s'encode facilement à la main en composant une unique chaîne de caractères.
 * Le client dispose d'un publieur compatible avec ZMQ. Etant donné le nombre conséquent de languages avec lesquels ZMQ est compatibles, cela laisse un énorme choix.
