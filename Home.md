@@ -36,6 +36,7 @@ See also...
 * [[Projets d'amélioration]] (french page): Projects for students or makers
 
 # Useful related links
+* [Pixelated bar](www.youtube.com/watch?v=_NEK5YwKGKk)
 * [Open source bench homemade with palettes](http://xuv.be/uH-bench-open-source-public-bench.html)
 
 
