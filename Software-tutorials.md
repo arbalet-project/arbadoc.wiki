@@ -49,9 +49,14 @@ Then go to the sdk and install it as well as all its dependencies with `pip`:
 ```
 ### Issues during installation of the SDK
 > : 'ascii' codec can't encode character u'\xe9' in position 16: ordinal not in range(128)
+
 In case of `UnicodeEncodeError` make sure your session name does not contain anything but ASCII chars, setuptools doesn't like non-ASCII that much.
 
-If `pip` ends with another error, [ask for help](Help, community and support), otherwise the SDK is installed on your computer you're ready.
+> Any other error
+
+If `pip` ends with another error, first identify which dependency cannot be satisfied. The PIL (Python Imaging Library/Image/imaging) is often source of errors. Try to install the faulty package as a precompiled version from your package manager (aptitude, apt-get, yum, homebrew, ...). If installation seems too hard and you want to go fast, disable the faulty package listed in the `install_requires=` clause of `setup.py`; only `pygame` is the very minimum requirement you really can't omit, if it's the faulty package, install it [from the website](http://www.pygame.org/download.shtml). If you need so [ask for help](Help, community and support). Otherwise  the SDK is installed on your computer and you're ready to continue!
+
+Please [report us](Help, community and support) your difficulties so that we improve the installation procedure.
 
 ## Execute existing applications
 Leave the `arbasdk` directory to go to the `arbapps` workspace now. All applications are executable from there and must be created there:
