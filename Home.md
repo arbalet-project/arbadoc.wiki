@@ -18,9 +18,7 @@ If you want to contribute you should fork the 3 of them and `git clone` your own
 
 ### Documentation
 
-This the Arbalet wiki, the documentation will be concentrated here and should be fully written before the summer!
-
-**Preliminary notice**: Please consider that Arbalet is not a finite product, it's under development and surely contains bugs and issues for which you are very welcome to participate. The SDK API is not yet fully documented nor stable.
+**Preliminary notice**: The pages below will help you to get started with Arbalet, either in simulation or with a real table. Please consider that Arbalet is not a finite product, it's under development and surely contains bugs and issues for which you are very welcome to participate. The SDK API is not yet fully documented nor stable.
 
 * Home (you're there)
 * [[Arbalet usages]]
