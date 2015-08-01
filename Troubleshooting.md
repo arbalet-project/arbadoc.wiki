@@ -17,7 +17,7 @@ If you feel that the lit pixels are not at the right place e.g. rows and columns
 ### No pixel lights
 Follow diagnostics in this order:
 #### Case 1: You get errors in the terminal
-This is a software problem. If the device `/dev/ttyACMX` is not found, you should first 
+This is a software problem, see the [suitable section](Troubleshooting#a-message-is-printed-in-loop-in-the-terminal).
 #### Case 2: The RX LED of the Arduino is off
 The RX LED must blink when it receives data from the Python SDK.
 To be done...
