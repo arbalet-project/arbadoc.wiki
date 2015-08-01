@@ -19,8 +19,7 @@ Follow diagnostics in this order:
 #### Case 1: You get errors in the terminal
 This is a software problem, see the [suitable section](Troubleshooting#a-message-is-printed-in-loop-in-the-terminal).
 #### Case 2: The RX LED of the Arduino is off
-The RX LED must blink when it receives data from the Python SDK.
-To be done...
+The RX LED must blink when it receives data from the Python SDK. If it does not when you run an Arbalet application, try [reuploading the firmware](Hardware-and-Software-preliminaries#firmware-uploading).
 #### Case 3: The RX LED of the Arduino actually blinks
 This is a hardware problem. Check that:
 * The power line is under voltage: use a multimeter/voltmeter to measure the voltage between the 5V and the GND pins of *any* LED. You should measure ~5V. If there is no voltage make sure disconnect the power supply and test its output.
