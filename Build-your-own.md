@@ -28,3 +28,6 @@ Arbalet Lack is the first Arbalet variant, it is based on the well known and che
 Unfortunatly, the guide to build your own Arbalet Lack is under construction :(
 
 However, you can have a look to this [quick guide](https://github.com/arbalet-project/arbadoc/raw/master/quick_guide_build_your_Arbalet.pdf) recapitulating the main steps of building.
+
+## What to do after building?
+You can jump to the [[Hardware and Software preliminaries]] to test your assembly and install the firmware.
