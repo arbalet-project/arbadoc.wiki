@@ -20,15 +20,20 @@ If you want to contribute you should fork the 3 of them and `git clone` your own
 
 **Preliminary notice**: The pages below will help you to get started with Arbalet, either in simulation or with a real table. Please consider that Arbalet is not a finite product, it's under development and surely contains bugs and issues for which you are very welcome to participate. The SDK API is not yet fully documented nor stable.
 
+The logical order to read this documentation is as follow:
 * Home (you're there)
 * [[Arbalet usages]]
 * [[Hardware and Software overview]]
-* [[Build your own]]
+* [[Build your own]] (not applicable if you run the simulation)
+* [[Hardware and Software preliminaries]] (not applicable if you run the simulation)
 * [[Software tutorials]]
-* [[Help, community and support]]
-* [[Frequently Asked Questions]]
 
-See also...
+In case of issue:
+* [[Troubleshooting]]
+* [[Frequently Asked Questions]]
+* [[Help, community and support]]
+
+Planned improvements and ideas...
 * [[TODO list]]: Known bugs, future improvements and features
 * [[Ideas of applications]]: You want to code your own app but need inspiration
 * [[Projets d'amélioration]] (french page): Projects for students or makers
