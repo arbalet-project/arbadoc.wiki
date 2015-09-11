@@ -1,5 +1,9 @@
 # Troubleshooting
 ## Software
+### A message is printed once in the terminal and the program exits
+## ImportError: No module named arbasdk
+This import error means that you are trying to execute Arbalet applications without having installed the Arbalet SDK first. You just need 30 seconds to do so, follow [instructions](../Software-tutorials#install-the-sdk).
+
 ### A message is printed in loop in the terminal
 This message is printed by `Arbalink`, the thread in charge of sending the view to the Arduino device.
 #### [Errno 2] No such file or directory: '/dev/ttyACM0'
