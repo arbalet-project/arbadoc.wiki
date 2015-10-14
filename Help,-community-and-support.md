@@ -1,6 +1,9 @@
 # Help, community and support
-## Twitter
-At the moment, please post all questions on [twitter](https://twitter.com/arbalet_project) to get visible to all people interested into Arbalet. We Please also report there in some words (less than 140 chars anyway) your intention to build Arbalet, how you intend to do it, your progress... Enclosing a picture if you have something to show is also nice.
+## Github tickets, for technical questions and issues
+Please post all technical questions using [github issues](https://github.com/arbalet-project/arbapps/issues) to get visible to all people interested into Arbalet.
+
+## Twitter for pictures, news, intentions, ...
+Please keep us posted, let us know your intention to build Arbalet, how you intend to do it, your progress... Enclosing a picture if you have something to show is even better :)
 
 [![Follow @arbalet_project on Twitter](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/graphical_elements/twitter.png)](https://twitter.com/arbalet_project)
 
