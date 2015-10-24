@@ -25,9 +25,10 @@ Some online electronics stores are linked below to help you finding the good sup
 ## Assembly guides
 ### Arbalet Lack
 Arbalet Lack is the first Arbalet variant, it is based on the well known and cheap Ikea Lack furniture.
-Unfortunatly, the guide to build your own Arbalet Lack is under construction :(
 
-However, you can have a look to this [quick guide](https://github.com/arbalet-project/arbadoc/raw/master/quick_guide_build_your_Arbalet.pdf) recapitulating the main steps of building.
+Download [the guide to build Arbalet Lack](https://github.com/arbalet-project/arbadoc/raw/master/assembly_guidelines/lack/assembly_guidelines_arbalet_lack.pdf) detailing step-by-step the assembly with CAD illustrations. It is currently in beta version, next versions will include more illustrations.
+
+Also have a look to this [quick guide](https://github.com/arbalet-project/arbadoc/raw/master/quick_guide_build_your_Arbalet.pdf) recapitulating the main steps of building with pictures.
 
 ## What to do after building?
 You can jump to the [[Hardware and Software preliminaries]] to test your assembly and install the firmware.
