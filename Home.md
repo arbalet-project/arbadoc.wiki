@@ -41,6 +41,7 @@ Planned improvements and ideas...
 # Useful related links
 * [Pixelated bar](www.youtube.com/watch?v=_NEK5YwKGKk)
 * [Open source bench homemade with palettes](http://xuv.be/uH-bench-open-source-public-bench.html)
+* [Java library for Launchpad](https://github.com/OlivierCroisier/LP4J)
 
 
 
