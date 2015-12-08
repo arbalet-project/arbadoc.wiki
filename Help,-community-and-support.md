@@ -7,8 +7,11 @@ Please keep us posted, let us know your intention to build Arbalet, how you inte
 
 [![Follow @arbalet_project on Twitter](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/graphical_elements/twitter.png)](https://twitter.com/arbalet_project)
 
+## Slack
+We're on Slack! Go to [arbalet.slack.com](https://arbalet.slack.com/)
+
 ## IRC channel
-For reactive help, go to IRC, connect to a freenode channel channel `##arbalet`.
+Connect to a freenode channel channel `##arbalet`.
 Connect to the [web chat](https://webchat.freenode.net/?channels=##arbalet) or download a [Windows client](http://www.mirc.com/), [Linux client](http://lostirc.sourceforge.net/index.php?page=downloads). Server is `irc.freenode.net` port `6667`.
 
 ## What about other ways?
