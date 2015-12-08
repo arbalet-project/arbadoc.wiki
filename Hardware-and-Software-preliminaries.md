@@ -56,7 +56,12 @@ The mapping matrix is certainly the most important field of this configuration f
 ### Serial ports
 The configuration file also contains the ports to be used to connect to the Arduino. If several ports are listed, the SDK will browse all of these until the connection is successful. If you want the SDK to connect to only one device, leave only one device in this list. To find the port of your Arduino on your system open the Arduino IDE and find the right port in Tools > Serial ports.
 
-### Save and use the new configuration file
+### Font
+The default font used to print text over models is specified within the configuration file as well as the orientation vertical or horizontal.
+
+### Create, save and use the new configuration file
+If most parameters of the configuration file are easily set by hand, the mapping matrix is more annoying to define manually. A [helper script](https://github.com/arbalet-project/arbasdk/blob/master/notebooks/generate_mapping.ipynb) duplicates the default configuration `config150.json` by changing only the mapping matrix. It allows to generate new configuration files for custom geometries of `X`x`Y` pixels. 
+
 After having creating a new file matching your hardware save it in the folder config/ of your **installed SDK** (that IS NOT the repository that you have cloned). According to your system this repository may differ, but here is an example:
 ```
 /usr/local/lib/python2.7/dist-packages/arbalet-0.0.1-py2.7.egg/config/
