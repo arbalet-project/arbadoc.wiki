@@ -6,32 +6,38 @@ Quelques applications ont déjà été développées mais la porte est ouverte a
 
 [![Arbalet video trailer](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/vimeo_snapshot.jpeg)](https://vimeo.com/arbalet/1)
 
-Cette page propose des sujets de projets à destination des étudiants de l'Enseirb pour l'année universitaire 2015/2016. Le projet Arbalet étant un projet communautaire sans but commercial ou ligne directive stricte, de la motivation et de la proactivité pour le DIY sont **très très très** appréciées. Tout autre sujet d'électronique ou d'informatique qui émergerait lors de la lecture de la documentation est possible.
-
-## Projets d'électronique
-### E1. Portage du protocole WS2812B sur Raspberry Pi 2
-WS2812B est un composant intégrant une LED RGB et un dispositif de contrôle qui rend la LED adressable (1 wire). Arbalet utilise des rubans de WS2812B, dont le protocole est spécifique.
-Actuellement, Arbalet fonctionne avec un Arduino, dont le rôle est seulement d'encoder la matrice de pixels envoyée par le poste de travail. Sur une table autonome, l'utilisation d'une Raspberry Pi comme "poste de travail" rend redondant le rôle de l'Arduino alors que la Raspberry Pi dispose déjà de ports GPIO. Il s'agirait donc d'étudier la faisabilité et de porter le protocole WS2812B sur Raspberry Pi pour générer directement un signal compatible via l'UART ou les sorties PWM.
-
-[Au moins une bibliothèque](https://github.com/jgarff/rpi_ws281x) existe déjà, mais elle n'est compatible que Raspberry Pi 1 et bruite la sortie sonore. Le développement pour Raspberry Pi 2 pourra cependant se baser sur celle-ci et la porter.
-Les technologies qui conviennent seront certainement le C ou l'assembleur, mais un wrapper python sera également nécessaire à terme pour communiquer avec l'ensemble du SDK python.
-
-### E2. Benchmark de technologies tactiles pour le DIY
-Ce sujet consiste à essayer voire combiner diverses technologies Do It Yourself pour apporter une fonctionnalité tactile à Arbalet avec la granularité aussi fine que possible et à réaliser un benchmark de différentes méthodes pour lister leurs avantages et leurs inconvénients. La granularité idéale est le pixel, c'est à dire qu'on doit pouvoir différencier chaque pixel qui a été touché par le biais de l'interface tactile. Dans l'idéal toujours l'équipement tactile sera le moins visible possible depuis l'extérieur.
-
-Le benchmark devra garder dans l'esprit que ces solutions techniques s'adresseront à des makers et doivent être peu chères et simples à mettre en oeuvre avec les outils courants d'un fablab.
-
-Quelques exemples à compléter :
-* Capteurs capacitifs avec film ITO
-* Capteurs de pression disposés tout autour de la vitre avec calcul du barycentre
-* Emetteur/Récepteur infrarouges sous la vitre
-* Anneau infrarouge au dessus de la vitre
-* ... beaucoup de recherche à faire sur d'autres technologies tactiles DIY ...
-
-Ce sujet ne requiert pas la compréhension du SDK python ni des applications Arbalet existantes, les développements logiciels se feront plutôt sur le microcontrolleur.
+Cette page propose des sujets de projets à destination des étudiants de l'Enseirb pour l'année universitaire 2015/2016. Le projet Arbalet étant un projet communautaire sans but commercial ou ligne directive stricte, de la motivation et de la proactivité pour le [DIY](https://fr.wikipedia.org/wiki/Do_it_yourself) sont **très très très** appréciées. Tout autre sujet d'électronique ou d'informatique qui émergerait lors de la lecture de la documentation est possible.
 
 ## Projets d'informatique
-### I1. Interface graphique Django et simulateur de matrice de LEDs
+### INFO1. Connexion au langage de programmation visuel Snap!
+* Durée : 2/3 mois
+* Niveau : 1ère année (L3)
+* Prérequis : environnement Linux
+
+La programmation Python étant inaccessible pour un jeune public, le module [Arbasnap](https://github.com/arbalet-project/arbadoc/wiki/Meta-applications#arbasnap) est dédié à créer un pont pour programmer Arbalet avec le [lange de programmation visuel Snap!](http://snap.berkeley.edu/). Mais l'implémentation Arbasnap actuelle est très basique, et ne permet exclusivement que de spécifier la couleur d'un unique pixel. Le sujet vise à enrichir l'interface Snap! pour lui inclure des primitives de dessin (par ex dessiner un cercle de couleur C, de centre X, Y et de rayon R, une ligne, un rectangle, etc), voire d'exécuter des actions concurrentes. Snap! possède la notion de "sprite", un avatar qu'on fait bouger à l'écran (avancer, tourner, détecter les collisions, etc), il serait très intéressant que les précédentes primitives de dessin soient vues comme un sprite Snap!.
+
+Le projet consistera à imaginer des blocs Snap! simplistes à utiliser pour un public débutant (Entre 8 et 15 ans) et d'implémenter les primitives correspondantes côté Python. L'objectif, par exemple, serait de pouvoir programmer un jeu simple (style pong ou casse-brique), à l'aide d'une quarantaine ou cinquantaine de blocs Snap! à définir.
+
+### INFO2. API REST et exemples multi-langages
+* Durée : 2/3 mois
+* Niveau : 1ère année (L3)
+* Prérequis : environnement Linux
+
+Le projet s'articule autour d'un SDK python et diverses applications indépendantes les unes des autres qui utilisent le SDK pour communiquer avec une table à LEDs réelle ou bien une simulation. Le SDK Arbalet est en Python 2.7. Chaque développeur ayant généralement un language favori, il est important d'assurer une compatibilité avec d'autres languages, quitte à perdre de la performance.
+
+Une [API REST](https://fr.wikipedia.org/wiki/Representational_State_Transfer) permettra par exemple à un client Java de contrôler le serveur Python d'Arbalet via des requêtes GET :
+* `/get/width` retourne la largueur de la table au runtime
+* `/set/simulation/1` permet d'activer la simulation
+* `set/pixel/5/6/255/128/255` permet d'allumer le pixel de coordonées (5, 6) à la couleur RGB (255, 128, 255)
+
+Le projet consiste à développer plusieurs petits clients triviaux (exemple : affichage de la roue des couleurs) dans des languages différents. Java, C++, Julia, Ruby, C#, ... le but est de fournir un petit ensemble de clients bien différents pour illustrer comment assurer la compatibilité avec d'autres languages. Il sera nécessaire de trouver pour chaque langage client une bibliothèque permettant d'effectuer des requêtes GET, et, côté serveur, d'implémenter les traitements des requêtes qui seront les mêmes quels que soient les langages.
+
+### INFO3. Interface graphique Django et simulateur de matrice de LEDs
+* Durée : 3/4 mois
+* Niveau : 2ème année (M1)
+* Prérequis : environnement Linux, expérience avec les technologies Web 2.0 (HTML5, AJAX)
+* Mots-clés : Front-end framework, Web UI, HTML 5, Django, ZMQ.
+
 Le projet s'articule autour d'un SDK python et diverses applications indépendantes les unes des autres qui utilisent le SDK pour communiquer avec une table à LEDs réelle ou bien une simulation. Lancer ces applications et leur passer des arguments se fait actuellement en ligne de commande. Par exemple `Arbalet/arbapps/SpectrumAnalyzer/SpectrumAnalyzer.py --hardware --no-gui --input files/file.wav --vertical --brightness 0.1` permet de lancer un analyseur de spectre du fichier WAVE passé en argument (`--input`), au format portait (`--vertical`), en l'affichant sur le matériel réel (`--hardware`), sans activer la simulation (`--no-gui`), et avec une faible luminosité (`--brightness`).
 
 Il est nécessaire qu'Arbalet se dote d'une interface graphique qui permette de la contrôler, et de lancer/paramétrer/terminer des applications. Dans l'idéal l'interface graphique détermine au runtime quelles sont les applications présentes sur cette Arbalet, les liste, et permet de :
@@ -43,9 +49,11 @@ D'autre part, le simulateur actuel étant une fenêtre pygame basique, l'interfa
 
 Afin de développer l'interface graphique qui sert ces deux objectifs (Lancement d'applications et simulation de la surface de LEDs) on prendra soin de choisir le framework Web opensource le plus pertinent pour cet usage. Il devra permettre de designer l'interface Web le plus facilement possible et avec un minimum de lignes de code. Il existe énormément de frameworks front-end très efficaces, on commencera donc par [rechercher et les comparer](http://lmgtfy.com/?q=front+end+framework+web) en détail en n'oubliant pas qu'il faudra l'interfacer avec Python ensuite (Pour cela Django possède donc un avantage).
 
-Mots-clés : Front-end framework, Web UI, HTML 5, Django, ZMQ.
-
 ### I2. Arbalet multiforme
+* Durée : 3/4 mois
+* Niveau : 2ème année (M1)
+* Prérequis : environnement Linux, programmation orientée objet
+
 Une surface plane et rectangulaire c'est bien mais assez commun. Pourquoi ne pas profiter de la flexibilité des rubans à LEDs pour créer des surfaces Arbalet (qui ne seront donc plus des tables) aux formes incongrues ?
 
 Chaque image Arbalet est représentée sur un modèle nommé *Arbamodel*. Pour l'instant il s'agit dimplement d'une matrice de pixels à deux dimensions (hauteur, largeur) contenant chacun une couleur ("noir" signifie "éteint" par exemple). Pour s'adapter à d'autres formes que des surfaces rectangulaires, le modèle doit évoluer et être typé, tout comme la classe Application *Arbapp* qui doit, au runtime, s'adapter à la forme du modèle lorsque c'est possible ou bien refuser de fonctionner sur des formes non adaptées.
@@ -66,9 +74,29 @@ Des méthodes d'accès spécifiques seront à développer dans le SDK pour simpl
 * `Arbamodel.is_inside(h, w)` renvoie vrai si le pixel aux coordonnées  (h, w) existe dans le modèle.
 * etc ...
 
-Ce sujet est assez expérimental et requiert de la part des étudiants une grande force de proposition et probablement le test de différentes méthodes pour représenter des formes quelconques sur une méthode essai-erreur. Pour éviter de se perdre, le sujet se concentrera sur l'adaptation de Tetris et Pong pour qu'ils fonctionnent sur un modèle circulaire, [facultatif: et en escaliers]. Le SDK sera à modifier parrallèlement aux applications elles-mêmes.
+Ce sujet est assez expérimental et requiert de la part des étudiants une grande force de proposition et probablement le test de différentes méthodes pour représenter des formes quelconques sur une méthode essai-erreur. Pour éviter de se perdre, le sujet se concentrera sur l'adaptation de Tetris et Pong pour qu'ils fonctionnent sur un modèle circulaire, [facultatif: et un modèle en escaliers]. Le SDK sera à modifier parrallèlement aux applications elles-mêmes. Il est conseillé de s'intéresser aux [générateurs python](https://openclassrooms.com/courses/pratiques-avancees-et-meconnues-en-python) qui seront certainement un excellent outil pour implémenter ce sujet.
 
-Il est conseillé de comprendre les générateurs python qui seront certainement un excellent outil pour implémenter ce sujet.
+## Projets d'électronique
+### ELEC1. Portage du protocole WS2812B sur Raspberry Pi 2
+WS2812B est un composant intégrant une LED RGB et un dispositif de contrôle qui rend la LED adressable (1 wire). Arbalet utilise des rubans de WS2812B, dont le protocole est spécifique.
+Actuellement, Arbalet fonctionne avec un Arduino, dont le rôle est seulement d'encoder la matrice de pixels envoyée par le poste de travail. Sur une table autonome, l'utilisation d'une Raspberry Pi comme "poste de travail" rend redondant le rôle de l'Arduino alors que la Raspberry Pi dispose déjà de ports GPIO. Il s'agirait donc d'étudier la faisabilité et de porter le protocole WS2812B sur Raspberry Pi pour générer directement un signal compatible via l'UART ou les sorties PWM.
+
+[Au moins une bibliothèque](https://github.com/jgarff/rpi_ws281x) existe déjà, mais elle n'est compatible que Raspberry Pi 1 et bruite la sortie sonore. Le développement pour Raspberry Pi 2 pourra cependant se baser sur celle-ci et la porter.
+Les technologies qui conviennent seront certainement le C ou l'assembleur, mais un wrapper python sera également nécessaire à terme pour communiquer avec l'ensemble du SDK python.
+
+### ELEC2. Benchmark de technologies tactiles pour le DIY
+Ce sujet consiste à essayer voire combiner diverses technologies Do It Yourself pour apporter une fonctionnalité tactile à Arbalet avec la granularité aussi fine que possible et à réaliser un benchmark de différentes méthodes pour lister leurs avantages et leurs inconvénients. La granularité idéale est le pixel, c'est à dire qu'on doit pouvoir différencier chaque pixel qui a été touché par le biais de l'interface tactile. Dans l'idéal toujours l'équipement tactile sera le moins visible possible depuis l'extérieur.
+
+Le benchmark devra garder dans l'esprit que ces solutions techniques s'adresseront à des makers et doivent être peu chères et simples à mettre en oeuvre avec les outils courants d'un fablab.
+
+Quelques exemples à compléter :
+* Capteurs capacitifs avec film ITO
+* Capteurs de pression disposés tout autour de la vitre avec calcul du barycentre
+* Emetteur/Récepteur infrarouges sous la vitre
+* Anneau infrarouge au dessus de la vitre
+* ... beaucoup de recherche à faire sur d'autres technologies tactiles DIY ...
+
+Ce sujet ne requiert pas la compréhension du SDK python ni des applications Arbalet existantes, les développements logiciels se feront plutôt sur le microcontrolleur.
 
 ## Informations utiles
 ### Gestionnaire de version
@@ -81,7 +109,7 @@ Le projet utilise le gestionnaire de version git avec github, les étudiants dev
 Les dépendances du projet s'installent facilement sous Linux et MacOS, cependant la facilité est moins garantie sous Windows. Il est déconseillé d'utiliser Windows pour éviter de perdre du temps sur la compatibilité avec l'OS hôte pour l'instant.
 
 ### Communauté
-Plus qu'un projet scolaire c'est avant tout un projet de passionnés, les étudiants motivés sont vivement encouragés à prendre part au projet, le faire évoluer selon leurs propres envies même hors du contexte universitaire, communiquer autout du projet via les réseaux sociaux et les évènements de makers type Open Bidouille Camp et Maker Faire, etc ...
+Plus qu'un projet scolaire c'est avant tout un projet de passionnés, les étudiants motivés sont vivement encouragés à prendre part au projet, le faire évoluer selon leurs propres envies même hors du contexte universitaire, communiquer autout du projet via les réseaux sociaux et les évènements de makers type Robot Makers Day, Open Bidouille Camp et Maker Faire, etc ...
 
 ### Prêt ? Par où commencer ?
 Pour s'imprégner du projet, de sa philosophie, de l'existant et de quelques idées sur tout ce qui peut être fait, il est conseillé de lire [la documentation](https://github.com/arbalet-project/arbadoc/wiki) dans l'ordre, télécharger le logiciel, essayer d'exécuter les différentes applications existantes en simulation et suivre les 3 tutoriels de base.
