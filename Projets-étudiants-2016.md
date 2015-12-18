@@ -102,6 +102,14 @@ Quelques exemples à compléter :
 
 Ce sujet ne requiert pas la compréhension du SDK python ni des applications Arbalet existantes, les développements logiciels se feront plutôt sur le microcontrolleur.
 
+## Projets mécanique
+### MECA1. Développement de dalles géantes
+Arbalet se cantonne pour l'instant à de petits pixels. L'idée de ce sujet est d'étudier la faisabilité, les coûts et les technologies à employer pour construire de grosses dalles d'extérieur 40x40 cm de faible épaisseur (1 à 3 cm), chaque dalle étant un unique pixel de couleur uniforme. Une dalle comportera plusieurs LEDs, et donnera un retour de pression via des capteurs de pression, les technologies et la disposition de ces éléments étant également à étudier et à tester. Le matériau devra être résistant aux chocs, le public pouvant sauter dessus, suffisamment trouble pour diffuser la lumière produite mais non complètement opaque pour ne pas dénaturer le sol sur lequel elle est posée. Etant donné leur grande taille, un système de connexion/déconnexion électronico-mécanique sera à étudier pour faciliter le montage/démontage sans pour autant favoriser les larcins faciles de dalles !
+
+Côté logiciel, un système de groupage de pixels tel qu'il est déjà décrit dans la TODO list devrait permettre d'adresser correctement un tel montage avec des rubans adressables.
+
+A nouveau cette idée s'inspire des années 80 et nottamment des [Dancefloors des nights clubs, toujours commercialisés par des fabriquants chinois](http://www.gdgavin.com.cn/productgrouplist-209530494/LED_floor_panels_dance_floor.html), mais avec l'intention de les enrichir avec de l'intéraction physique via des capteurs de force et la possibilité de les programmer.
+
 ## Informations utiles
 ### Gestionnaire de version
 Le projet utilise le gestionnaire de version git avec github, les étudiants devront donc créer un compte github à leur nom pour dupliquer le code et le cas échéant proposer leurs modifications sur les dépôts du projet. Il est conseillé de suivre un tuto sur les fonctionnalités de base de git avant de s'embarquer dans le projet et de comprendre ce que sont les branches et les commandes commit, pull, push. Attention : pour les habitués de svn, le commit git est exclusivement un commit local, seul push l'envoie au serveur, donc `commit svn = commit git + push git`.
