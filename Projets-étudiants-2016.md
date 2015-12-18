@@ -8,6 +8,8 @@ Quelques applications ont déjà été développées mais la porte est ouverte a
 
 Cette page propose des sujets de projets à destination des étudiants de l'Enseirb pour l'année universitaire 2015/2016. Le projet Arbalet étant un projet communautaire sans but commercial ou ligne directive stricte, de la motivation et de la proactivité pour le [DIY](https://fr.wikipedia.org/wiki/Do_it_yourself) sont **très très très** appréciées. Tout autre sujet d'électronique ou d'informatique qui émergerait lors de la lecture de la documentation est possible.
 
+Sauf les prérequis mentionnés, la maîtrise des technologies utilisées n'est pas nécessaire pour ces projets, se renseigner et apprendre de nouvelles compétences faisant partie du travail. En revanche cela requiert de la part des étudiants de l'autonomie et une capacité d'aller chercher l'information inconnue inhérente au métier (Tutoriels, [OpenClassRooms](https://openclassrooms.com/courses/), [Stackoverflow](http://stackoverflow.com/), forums communautaires, IRC, ...).
+
 ## Projets d'informatique
 ### INFO1. Connexion au langage de programmation visuel Snap!
 * Durée : 2/3 mois
@@ -18,19 +20,21 @@ La programmation Python étant inaccessible pour un jeune public, le module [Arb
 
 Le projet consistera à imaginer des blocs Snap! simplistes à utiliser pour un public débutant (Entre 8 et 15 ans) et d'implémenter les primitives correspondantes côté Python. L'objectif, par exemple, serait de pouvoir programmer un jeu simple (style pong ou casse-brique), à l'aide d'une quarantaine ou cinquantaine de blocs Snap! à définir.
 
+On pourra s'inspirer de [Gleamcode](http://www.code-decode.net/gleamcode/) qui partage une philosophie similaire de Pixel Art, en simplifiant encore l'intéraction avec des primitives de dessin et l'utilisation des sprites.
+
 ### INFO2. API REST et exemples multi-langages
 * Durée : 2/3 mois
 * Niveau : 1ère année (L3)
 * Prérequis : environnement Linux
 
-Le projet s'articule autour d'un SDK python et diverses applications indépendantes les unes des autres qui utilisent le SDK pour communiquer avec une table à LEDs réelle ou bien une simulation. Le SDK Arbalet est en Python 2.7. Chaque développeur ayant généralement un language favori, il est important d'assurer une compatibilité avec d'autres languages, quitte à perdre de la performance.
+Le projet s'articule autour d'un SDK python et diverses applications indépendantes les unes des autres qui utilisent le SDK pour communiquer avec une table à LEDs réelle ou bien une simulation. Le SDK Arbalet est en Python 2.7. Chaque développeur ayant généralement un langage favori, il est important d'assurer une compatibilité avec d'autres langages, quitte à perdre de la performance.
 
 Une [API REST](https://fr.wikipedia.org/wiki/Representational_State_Transfer) permettra par exemple à un client Java de contrôler le serveur Python d'Arbalet via des requêtes GET :
 * `/get/width` retourne la largueur de la table au runtime
 * `/set/simulation/1` permet d'activer la simulation
 * `set/pixel/5/6/255/128/255` permet d'allumer le pixel de coordonées (5, 6) à la couleur RGB (255, 128, 255)
 
-Le projet consiste à développer plusieurs petits clients triviaux (exemple : affichage de la roue des couleurs) dans des languages différents. Java, C++, Julia, Ruby, C#, ... le but est de fournir un petit ensemble de clients bien différents pour illustrer comment assurer la compatibilité avec d'autres languages. Il sera nécessaire de trouver pour chaque langage client une bibliothèque permettant d'effectuer des requêtes GET, et, côté serveur, d'implémenter les traitements des requêtes qui seront les mêmes quels que soient les langages.
+Le projet consiste à développer plusieurs petits clients triviaux (exemple : affichage de la roue des couleurs) dans des langages différents. Java, C++, Julia, Ruby, C#, ... le but est de fournir un petit ensemble de clients bien différents pour illustrer comment assurer la compatibilité avec d'autres langages. Il sera nécessaire de trouver pour chaque langage client une bibliothèque permettant d'effectuer des requêtes GET, et, côté serveur, d'implémenter les traitements des requêtes qui seront les mêmes quels que soient les langages. La maitrise des langages en question n'est évidemment pas un prérequis, prendre ses marques avec des langages inconnus faisant partie du projet.
 
 ### INFO3. Interface graphique Django et simulateur de matrice de LEDs
 * Durée : 3/4 mois
@@ -49,7 +53,7 @@ D'autre part, le simulateur actuel étant une fenêtre pygame basique, l'interfa
 
 Afin de développer l'interface graphique qui sert ces deux objectifs (Lancement d'applications et simulation de la surface de LEDs) on prendra soin de choisir le framework Web opensource le plus pertinent pour cet usage. Il devra permettre de designer l'interface Web le plus facilement possible et avec un minimum de lignes de code. Il existe énormément de frameworks front-end très efficaces, on commencera donc par [rechercher et les comparer](http://lmgtfy.com/?q=front+end+framework+web) en détail en n'oubliant pas qu'il faudra l'interfacer avec Python ensuite (Pour cela Django possède donc un avantage).
 
-### I2. Arbalet multiforme
+### INFO4. Arbalet multiforme
 * Durée : 3/4 mois
 * Niveau : 2ème année (M1)
 * Prérequis : environnement Linux, programmation orientée objet
