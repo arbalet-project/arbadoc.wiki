@@ -36,7 +36,7 @@ In case of issue:
 Planned improvements and ideas...
 * [[TODO list]]: Known bugs, future improvements and features
 * [[Ideas of applications]]: You want to code your own app but need inspiration
-* [[Projets d'amélioration]] (french page): Projects for students or makers
+* [Projets d'amélioration](../Projets étudiants 2016) (french page): Projects for students or makers
 
 # Useful related links
 * [Pixelated bar](www.youtube.com/watch?v=_NEK5YwKGKk)
