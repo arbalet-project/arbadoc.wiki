@@ -5,8 +5,8 @@ Here is the list of supplies to buy, or better, salvage in a sustainable develop
 
 Some online electronics stores are linked below to help you finding the good supplies instantly. However remind that what are **not affiliated** to these stores, you may review other products from their concurrence before buying. You'll find the rest easily in your local retail stores.
 
-* The 5m LED strip [1] [1x this from Pololu](https://www.pololu.com/product/2548), or [5x these from Adafruit](http://www.adafruit.com/products/1460). Suitable density: 30 LED/meter [2].
-* Arduino Uno or Leonardo board: 20€ [Pololu](https://www.pololu.com/product/2192), [Adafruit](http://www.adafruit.com/products/849)
+* The 5m LED strip: Buy a wheel of WS2812B [on ebay](http://ebay.com), or [this from Pololu](https://www.pololu.com/product/2548). Suitable density: 30 LED/meter [1] [2].
+* Arduino Uno or Leonardo board: [Pololu](https://www.pololu.com/product/2192), [Adafruit](http://www.adafruit.com/products/849)
 * *500*x500mm of 2mm thick wood or plastic easy to saw for the grid (the white grid in most pictures/videos that you've seen)
 * *260*x525mm of 10mm thick wood for the outer frame (this frame makes a ring to the table and has to be screwed to the table tray in order not to fall down)
 * 500x500mm of 4mm thick glass. Your local retail store is probably able to cut glass for you [3]
