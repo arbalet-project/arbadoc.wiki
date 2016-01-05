@@ -1,8 +1,8 @@
 # Frequently Asked Questions
 
 ## How much does an Arbalet cost?
-In short, say 190€ distributed as is:
-* 5m LED strip: 80€
+In short, say 150€ distributed as is:
+* 5m LED strip: 40€
 * Arduino board: 20€
 * Wood: 25€
 * Glass: 15€
@@ -32,8 +32,8 @@ If your only motivation is to use a faster language for a high refresh rate then
 
 ## Isn't Arbalet just a very low resolution flat screen?
 This remark could be split in 2 more precise remarks:
-* "*Decreasing the pixels size would end up to a higher resolution*": The charm of this device and its identity are its big pixels, several centimetres long, recalling arcad games. Decreasing their size doesn't make sense, you would basically just integrate a standard PC in a furniture. Using big pixels also influences the way your program your device. Some hundreds or even thousands of pixels are programmable one-by-one, while programming 2 millions of them (Full HD) would require a higher graphical layer to rely on.
-* "*A high resolution screen can simulate a low-resolution surface, the pixels would be even smoother*": This is exactly what Arbasim does. Whatever your electronics is, in the end your apps only care about big pixels and still rely on the same software library powered by the same essence: a pixelised world. A special Arbalink could be dedicated to this type of usage, instead of sending the colors to the strip through serial, it would print a full screen image on a monitor. By doing that you would just remove some DIYbility to your device, but it could also be your way to customize Arbalet somehow.
+* "*Decreasing the pixels size would end up to a higher resolution*": The charm of this device and its identity are its big pixels, several centimetres long, recalling arcade games. Decreasing their size doesn't make sense, you would basically just integrate a standard PC in a furniture. Using big pixels also influences the way your program your device. Some hundreds or even thousands of pixels are programmable one-by-one, while programming 2 millions of them (Full HD) would require a higher graphical layer to rely on.
+* "*A high resolution screen can simulate a low-resolution surface, the pixels would be even smoother*": This is exactly what Arbasim does. Whatever your electronics is, in the end your apps only care about big pixels and still rely on the same software library powered by the same essence: a pixelated world. A special Arbalink could be dedicated to this type of usage, instead of sending the colors to the strip through serial, it would print a full screen image on a monitor. By doing that you would just remove some DIYbility to your device, but it could also be your way to customize Arbalet somehow.
 
 A better question would be where is the limit between a LED grid and a LED monitor? But answers differ...
 
