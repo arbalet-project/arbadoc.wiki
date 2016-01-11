@@ -10,7 +10,7 @@ Some online electronics stores are linked below to help you finding the good sup
 * *500*x500mm of 2mm thick wood or plastic easy to saw for the grid (the white grid in most pictures/videos that you've seen)
 * *260*x525mm of 10mm thick wood for the outer frame (this frame makes a ring to the table and has to be screwed to the table tray in order not to fall down)
 * 500x500mm of 4mm thick glass. Your local retail store is probably able to cut glass for you [3]
-* 5V AC adapter [Pololu](https://www.pololu.com/product/1461)
+* 5V AC adapter [Pololu](https://www.pololu.com/product/1462)
 * Cheap table to hack [Ikea France](http://www.ikea.com/fr/fr/catalog/products/20011413/)
 * Other: USB cable for your Arduino, [credit-card size soldering board](https://www.pololu.com/product/2766), double-sided tape, black paint in spray for the frame, [male pin header](https://www.pololu.com/product/965), [DC power barrel jack (if your DC adapter has the corresponding male plug)](https://www.pololu.com/product/1139), some thin wires for relinking the strip
 
