@@ -14,6 +14,8 @@ Some manufacturers sell these WS2812B as strips. They do nothing more than buyin
 
 30 LED/meters is the lower density commonly available on the market. Higher densities (up to 144/meter) will create smaller pixels. Most of the time they are reeled and sold as wheels of 5 meters. But during your shopping you may also find smaller pieces (50cm, 1m, 2m...) and higher densities (60/meter, 144/meter...). 
 
+These strips are said **addressable** because each LED owns an address. Some LED chips have restrictions and can be cut only every *x* LEDs. WS2812B chips can be cut after every LED.
+
 WS2812B is not the only model of intelligent LED available on the market. You may also find WS2812, which talks a different protocol, WS2811 which is only an Integrated Chip without LED, different strips of these of different lengths and density, and so on...
 
 **What LED strip should I buy, then?**
