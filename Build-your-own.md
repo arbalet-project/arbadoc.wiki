@@ -36,7 +36,8 @@ The output plug does not matter, just make sure that you will be able to connect
 * USB cable for your Arduino, Micro USB or USB type B depending on your version (recent ones are Micro USB)
 * [credit-card size soldering board](https://www.pololu.com/product/2766)
 * [0.1″/2.54mm-pitch male header strips](https://www.pololu.com/product/965)
-* [DC power barrel jack (if your DC adapter has the corresponding male plug)](https://www.pololu.com/product/1139), some thin wires for relinking the strip
+* [DC power jack](https://www.pololu.com/product/1139) (if your DC adapter has the corresponding male plug)
+* 1m of wire 20 AWG to be soldered for relinking the strip
 * Double-sided tape to fix the strip on the table
 * Black paint in spray for the frame
 
@@ -67,5 +68,6 @@ To help you in finding the right components, here are the translated terms you w
 * [Plaque d'essais PCB à souder](https://www.pololu.com/product/2766) de la taille d'une carte de crédit environ
 * [Barrette/connecteur à broche 2.54mm](https://www.pololu.com/product/965) sécable
 * [Connecteur DC male jack](https://www.pololu.com/product/1139) à souder, si l'alimentation est équipée d'une prise compatible
+* 1m de fil à souder 20 AWG pour rétablir la liaison du ruban après section
 * Ruban adhésif double-face
 * Peinture noire pour le cadre extérieur
