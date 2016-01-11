@@ -12,8 +12,7 @@ Sauf les prérequis mentionnés, la maîtrise des technologies utilisées n'est 
 
 ## Projets d'informatique
 ### INFO1. Connexion au langage de programmation visuel Snap!
-* Durée : 2/3 mois
-* Niveau : 1ère année (L3)
+* Niveau : 2ème année (M1)
 * Prérequis : environnement Linux
 
 La programmation Python étant inaccessible pour un jeune public, le module [Arbasnap](https://github.com/arbalet-project/arbadoc/wiki/Meta-applications#arbasnap) est dédié à créer un pont pour programmer Arbalet avec le [lange de programmation visuel Snap!](http://snap.berkeley.edu/). Mais l'implémentation Arbasnap actuelle est très basique, et ne permet exclusivement que de spécifier la couleur d'un unique pixel. Le sujet vise à enrichir l'interface Snap! pour lui inclure des primitives de dessin (par ex dessiner un cercle de couleur C, de centre X, Y et de rayon R, une ligne, un rectangle, etc), voire d'exécuter des actions concurrentes. Snap! possède la notion de "sprite", un avatar qu'on fait bouger à l'écran (avancer, tourner, détecter les collisions, etc), il serait très intéressant que les précédentes primitives de dessin soient vues comme un sprite Snap!.
@@ -23,8 +22,7 @@ Le projet consistera à imaginer des blocs Snap! simplistes à utiliser pour un 
 On pourra s'inspirer de [Gleamcode](http://www.code-decode.net/gleamcode/) qui partage une philosophie similaire de Pixel Art, en simplifiant encore l'intéraction avec des primitives de dessin et l'utilisation des sprites.
 
 ### INFO2. API REST et exemples multi-langages
-* Durée : 2/3 mois
-* Niveau : 1ère année (L3)
+* Niveau : 2ème année (M1)
 * Prérequis : environnement Linux
 
 Le projet s'articule autour d'un SDK python et diverses applications indépendantes les unes des autres qui utilisent le SDK pour communiquer avec une table à LEDs réelle ou bien une simulation. Le SDK Arbalet est en Python 2.7. Chaque développeur ayant généralement un langage favori, il est important d'assurer une compatibilité avec d'autres langages, quitte à perdre de la performance.
@@ -37,8 +35,7 @@ Une [API REST](https://fr.wikipedia.org/wiki/Representational_State_Transfer) pe
 Le projet consiste à développer plusieurs petits clients triviaux (exemple : affichage de la roue des couleurs) dans des langages différents. Java, C++, Julia, Ruby, C#, ... le but est de fournir un petit ensemble de clients bien différents pour illustrer comment assurer la compatibilité avec d'autres langages. Il sera nécessaire de trouver pour chaque langage client une bibliothèque permettant d'effectuer des requêtes GET, et, côté serveur, d'implémenter les traitements des requêtes qui seront les mêmes quels que soient les langages. La maitrise des langages en question n'est évidemment pas un prérequis, prendre ses marques avec des langages inconnus faisant partie du projet.
 
 ### INFO3. Interface graphique Django et simulateur de matrice de LEDs
-* Durée : 3/4 mois
-* Niveau : 2ème année (M1)
+* Niveau : 3ème année (M2)
 * Prérequis : environnement Linux, expérience avec les technologies Web 2.0 (HTML5, AJAX)
 * Mots-clés : Front-end framework, Web UI, HTML 5, Django, ZMQ.
 
@@ -54,8 +51,7 @@ D'autre part, le simulateur actuel étant une fenêtre pygame basique, l'interfa
 Afin de développer l'interface graphique qui sert ces deux objectifs (Lancement d'applications et simulation de la surface de LEDs) on prendra soin de choisir le framework Web opensource le plus pertinent pour cet usage. Il devra permettre de designer l'interface Web le plus facilement possible et avec un minimum de lignes de code. Il existe énormément de frameworks front-end très efficaces, on commencera donc par [rechercher et les comparer](http://lmgtfy.com/?q=front+end+framework+web) en détail en n'oubliant pas qu'il faudra l'interfacer avec Python ensuite (Pour cela Django possède donc un avantage).
 
 ### INFO4. Arbalet multiforme
-* Durée : 3/4 mois
-* Niveau : 2ème année (M1)
+* Niveau : 3ème année (M2)
 * Prérequis : environnement Linux, programmation orientée objet
 
 Une surface plane et rectangulaire c'est bien mais assez commun. Pourquoi ne pas profiter de la flexibilité des rubans à LEDs pour créer des surfaces Arbalet (qui ne seront donc plus des tables) aux formes incongrues ?
