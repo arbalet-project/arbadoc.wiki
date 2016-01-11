@@ -52,3 +52,20 @@ Also have a look to this [quick guide](https://github.com/arbalet-project/arbado
 
 ## What to do after building?
 You can jump to the [[Hardware and Software preliminaries]] to test your assembly and install the firmware.
+
+## Translation of supplies in other languages
+To help you in finding the right components, here are the translated terms you will meet during your shopping.
+### French
+* Ruban à LED adressable (la recherche de la référence WS2812B suffit) 
+* Bloc d'alimentation, entrée 230 volts alternatif, sortie 5 volts continu, ampérage supérieur ou égal à 5 ampères
+* Microcontrôleur Arduino Uno ou bien Arduino Leonardo
+* Plastique à la découpe *500*x500mm de 2mm d'épaisseur (plastique blanc de la grille intérieure sur les photos/vidéos)
+* Planche de bois à la découpe *260*x525mm de 10mm d'épaisseur pour le cadre extérieur
+* Verre à la découpe 500x500mm de 4mm d'épaisseur à faire découper **après** avoir construit le cadre extérieur
+* Table Lack 50x50cm [Produit Ikea France](http://www.ikea.com/fr/fr/catalog/products/20011413/)
+* Cable USB pour l'Arduino choisi, Micro USB ou USB type B selon la version (Les microcontrôleurs récents sont des Micro USB)
+* [Plaque d'essais PCB à souder](https://www.pololu.com/product/2766) de la taille d'une carte de crédit environ
+* [Barrette/connecteur à broche 2.54mm](https://www.pololu.com/product/965) sécable
+* [Connecteur DC male jack](https://www.pololu.com/product/1139) à souder, si l'alimentation est équipée d'une prise compatible
+* Ruban adhésif double-face
+* Peinture noire pour le cadre extérieur
