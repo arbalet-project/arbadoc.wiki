@@ -8,7 +8,6 @@
 ## Missing features
 ### High priority and/or short-term
 * [Wiki] Clean/easy installation procedures with a fresh install of each OS.
-* [Arbachar/Arbatext] Think about integrating text display inside the SDK
 * [Software] Centralize X11 events in a shared class of the SDK for non-graphical applications, cf commit 8f9944786315db74180b7f81ca24f062ac18ad4d
 * [Arbapp] Allow apps to fade down when receiving SIGTERM or a custom signal SIGUSR1 for smooth loops with Arbaloop
 * [ColorDemo] Include a step-by-step generator that does not "floatize" colors to avoid crenelating dark colors like [10, 10,0] (+ apply to the --brightness arg somehow?)
@@ -20,14 +19,12 @@
 * [Software] Sub-pixel grouping feature in the config file for huge surfaces with bigger pixels
 * [Software] Address non-RGB strips
 * [Software] Django-based Web UI for Arbalet for Home
+* [Tetris] autoplaying AI? Tetris with 2 players (matter/antimatter) 
 * [Hardware] Add a small TFT screen to display scores and user instructions
 * [Spectrum Analyser] compute the max level (= the divider) to scale automatically to weak or loud musics
 * [Spectrum Analyser] Add a generic multiformat support (on-the-fly sampling in wave?) and/or plugins for vlc to send music to the table and/or direct analysis from a micro 
 * [Software] High-level graphical designer, such as (stickaz studio)[http://www.stickaz.com/fr/studio] to draw arbamodels and even animate them without Python code. 
 
-## Documentation and community
-* IRC channel #arbalet
-* Write the "Build your own" wiki page and drawings, some clues for drawings: [Inkscape tracing module 3D->SVG](http://tavmjong.free.fr/INKSCAPE/MANUAL/html/Trace.html)
 
 # Done
 * [Tetris] some touchdowns are detected abnormally in the middle/corner of the grid and not cancelled [dea8468e5f290ca83c55ac8da8846843dd9c2b45]
@@ -41,3 +38,6 @@
 * [Software] Test Windows support, tag config/devices should depend on the OS [85e9c8282ea13dc3d0d87f3bbe0ddd7ecf689b35 ; Windows support still to be thought about]
 * [Tetris] Add keyboard support + use events instead of active polling of joystick, issue: events don't suffice when the key stay pressed [4f517d19cefb3b83535cb3b17f5a1c7c5ee8108f]
 * [Tetris] Fix joystick by looking for a hat-compatible joystick (Some computers have a fake embeded joystick, that should be ignored) [4f517d19cefb3b83535cb3b17f5a1c7c5ee8108f]
+* IRC channel #arbalet
+* Write the "Build your own" wiki page and drawings, some clues for drawings: [Inkscape tracing module 3D->SVG](http://tavmjong.free.fr/INKSCAPE/MANUAL/html/Trace.html)
+* [Arbachar/Arbatext] Think about integrating text display inside the SDK
