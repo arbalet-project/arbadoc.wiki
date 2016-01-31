@@ -1,5 +1,5 @@
 # Hardware and Software preliminaries
-These step will ensure that hardware and software communicate properly before running more complicate programs. After checking the hardware, uploading the firmware and, if applicable, writing a new configuration file, you will be able to follow the Software tutorials. Let's start by some verifications...
+These step will ensure that hardware and software communicate properly before running more complicated programs. After checking the hardware, uploading the firmware and, if applicable, writing a new configuration file, you will be able to follow the Software tutorials. Let's start by some verifications...
 
 ## Preliminary test of the strip
 You should follow this test once you have built the hardware to detect any default in your assembly before going further and it becomes less easy to fix the hardware problems.
@@ -32,16 +32,18 @@ You should see the program being executed. If nothing happens, see [[Troubleshoo
 
 4) Press Ctrl+U to compile and upload the program
 
-5) If uploading is successful, your firmware is ready, you may need to create your configuration file below or just run the [[Software tutorials]]!
+5) If uploading is successful, your firmware is ready, you might need to create your configuration file below
 
 ## Write a new configuration file (if applicable)
 There is only a default configuration file for the Arbalet Lack variant. You will need a new one only if you have built your table slightly differently or are in one of these case:
-a) You have a greater or lower number of pixels than the default table (default = 150)
-b) You have a different geometry (default = 15x10)
-c) You have not wired the LED strips by alternating their direction each row
-d) You have several serial devices connected to your computer
+* You have a greater or lower number of pixels than the default table (default = 150)
+* You have a different geometry (default = 15x10)
+* You have not wired the LED strips by alternating their direction each row
+* You have several serial devices connected to your computer
 
-The [arbasdk/config](https://github.com/arbalet-project/arbasdk/blob/master/config/) directory contains configuration files available.
+If you are not in any of these cases, then the default configuration suits your hardware, you can skip this step and finish building your table thanks to the assembly guidelines, or, if you are too impatient to run other programs, follow the [[Software tutorials]].
+
+Otherwise, the [arbasdk/config](https://github.com/arbalet-project/arbasdk/blob/master/config/) directory contains all available configuration files.
 
 A configuration file is a JSON file that describes:
 * The shape and the number of pixels of your table (must match the number of LEDs in the Arduino sketch if you change it)
