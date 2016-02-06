@@ -4,23 +4,30 @@ Arbalet is an ARduino-BAsed LED Table, a plane surface filled with several hundr
 
 Arbalet is intended to be easily reproducible, highly customizable, and programmable to create new games, light animations and applications. It's not only a LED table, it's an open development platform. Whether you're looking for a modern, stylish and ready-to-use platform for your home, or a hackable and original platform to teach programming and develop exciting projects, Arbalet is made for you!
 
-![General view of the table with lights effects](https://github.com/arbalet-project/arbadoc/blob/master/pics/beer_and_flashes.jpg?raw=1)
+[![Arbalet video trailer](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/vimeo_snapshot.jpeg)](https://vimeo.com/arbalet/1)
 
-The project has just started and is looking for beta-testers and passionate makers, to keep in touch: [![Follow @arbalet_project on Twitter](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/graphical_elements/twitter.png)](https://twitter.com/arbalet_project)
+# Overview of the building steps
+## 1. Start from a table, a LED strip and some tools
+![Step 1](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/build_1.jpeg "Start from a table, a LED strip and some tools")
 
-### Repositories
-Arbalet is organized around 3 git repositories:
-* [Arbasdk](https://github.com/arbalet-project/arbasdk) is the Python SDK allowing to communicate with the table as well as simulate it. Your applications with rely on this SDK.
-* [Arbapps](https://github.com/arbalet-project/arbapps) is the root of your Arbalet workspace. It must contain all applications using the Arbalet SDK. It comes with a set of existing applications but feel free to develop your own!
-* [Arbadoc](https://github.com/arbalet-project/arbadoc) contains documentation, assembly instructions and pictures.
+## 2. Cut the strip and fix it to the surface
+![Step 2](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/build_2.jpeg "Cut the strip and fix it to the surface")
 
-If you want to contribute you should fork the 3 of them and `git clone` your own fork so that you can directly submit pull requests on the official repos. See [help about forks](https://help.github.com/articles/fork-a-repo/).
+## 3. Reconnect the cut fragments and apply power
+![Step 3](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/build_3.jpeg "Reconnect the cut fragments and apply power")
 
-### Documentation
+## 4. Cut a grid and an external frame in some wood
+![Step 4](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/build_4.jpeg "Cut a grid and an external frame in some wood")
 
-**Preliminary notice**: The pages below will help you to get started with Arbalet, either in simulation or with a real table. Please consider that Arbalet is not a finite product, it's under development and surely contains bugs and issues for which you are very welcome to participate. The SDK API is not yet fully documented nor stable.
+## 5. Assemble the grid, the frame, some paper and a glass
+![Step 5](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/build_5.jpeg "Assemble the grid, the frame, some paper and a glass")
 
-The logical order to read this documentation is as follow:
+## 6. Your hardware is now ready, enjoy and play!
+![Step 6](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/pics/build_6.jpeg "Your hardware is now ready, enjoy and play!")
+To keep in touch: [![Follow @arbalet_project on Twitter](https://raw.githubusercontent.com/arbalet-project/arbadoc/master/graphical_elements/twitter.png)](https://twitter.com/arbalet_project)
+
+# Documentation
+
 * Home (you're there)
 * [[Arbalet usages]]
 * [[Hardware and Software overview]]
@@ -42,8 +49,3 @@ Planned improvements and ideas...
 * [Pixelated bar](www.youtube.com/watch?v=_NEK5YwKGKk)
 * [Open source bench homemade with palettes](http://xuv.be/uH-bench-open-source-public-bench.html)
 * [Java library for Launchpad](https://github.com/OlivierCroisier/LP4J)
-
-
-
-
-
