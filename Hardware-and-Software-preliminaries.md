@@ -4,37 +4,44 @@ These step will ensure that hardware and software communicate properly before ru
 ## Preliminary test of the strip
 You should follow this test once you have built the hardware to detect any default in your assembly before going further and it becomes less easy to fix the hardware problems.
 
-### Install Arduino drivers and the Arduino IDE
+### 1) Install Arduino drivers and the Arduino IDE
 [Install the Arduino software (drivers and IDE)](https://www.arduino.cc/en/Main/Software).
 Open the Arduino IDE that you have installed. This IDE allows you to code programs in Processing language, and to upload them onto the microcontroller.
 
 If you are not familiar with Arduino you might want to follow some Arduino tutorials first. At least, check in Tools > Board that the right model of board is selected (Uno or Leonardo) and that the list Tools > Serial port is not empty, meaning that a plugged Arduino is detected.
 
-### Install and test the Led strip library
-1) Clone the [Pololu's Arduino library for controlling WS281X chips](https://github.com/pololu/pololu-led-strip-arduino)
+### 2) Install and test the libraries
+2.1) Start by cloning (or better, forking and cloning your own fork) the repos, open a terminal and type:
+```
+~ $ mkdir Arbalet && cd Arbalet
+~/Arbalet $ git clone --recursive https://github.com/arbalet-project/arbasdk.git
+~/Arbalet $ git clone https://github.com/arbalet-project/arbapps.git
+~/Arbalet $ git clone https://github.com/arbalet-project/arbadoc.git
 
-2) Move the content of the repository into your `libraries` folder (`/usr/share/arduino/libraries/` under Linux) and restart the Arduino IDE. You should see new examples (LedStripGradient, LedStripRainbow, LedStripColorTester) appearing in the `File > Examples > arduino` menu. Click on one of these to show the code.
+2.2) The libraries are located in the `arbasdk` repository we have just cloned, under the path [arbasdk/hardware/arduino](https://github.com/arbalet-project/arbasdk/tree/master/hardware/arduino). Move or link (`ln -s`) independently each library folder to your Arduino libraries folder (`~/sketchbook/libraries/` on Linux). Do not nest them, this is unsupported by the IDE. On Linux you must end up with the following folders:
+```
+~/sketchbook/libraries/Adafruit_NeoPixel
+~/sketchbook/libraries/Arbalet
+```
 
-3) Change the value of the `LED_COUNT 60` macro to 150 or to the number of LEDs you have. If you have not plugged the Data line of the LED strip on pin 12, also change `PololuLedStrip<12> ledStrip;` to the right pin number.
+2.3) Make sure all Arduino IDE windows are closed and reopen it, you should now see these libraries in File > Examples. If you don't see them make sure they are not nested into subfolders.
 
-4) Press Ctrl+U to compile and upload the program. If upload is not successful, use the error messages as clues to fix the issue. Please report them to  improve the documentation: [[Help, community and support]].
+2.4) Let's try the samples before going further. Open the sample `Adafruit_Neopixel/simple` and identify the macros to match you electronic board. If you have followed the online scheme, replace them by:
+```
+#define PIN            12
+#define NUMPIXELS      150
+```
 
-5) Plug the AC adapter to your homemade electronic board.
-You should see the program being executed. If nothing happens, see [[Troubleshooting#Hardware]], otherwise upload the Arbalet firmware.
+2.5) Make sure the Arduino board is plugged to your computer, select you board model (Uno, Leonardo, ...) in Tools > Board type and Press Ctrl + U to compile and upload. If the bottom window colors in red then compiling or uploading failed, identify the errors using the stacktrace. The IDE should say "Upload successful". Now your microcontroller is already executing the sample program in loop. The main difference with the Arbalet firware is that the microcontroller itself runs the program, while Arbalet runs the games on your PC and uses the Arduino as a data messenger only.
 
-## Firmware uploading
+2.6) Plug the AC adapter to your homemade electronic board. You should see the program being executed. If nothing happens, see [[Troubleshooting#Hardware]], otherwise you can now upload the Arbalet firmware.
 
-1) Using the Arduino IDE again, open the file [arbasdk/hardware/arduino/arbalink/arbalink.ino](https://github.com/arbalet-project/arbasdk/blob/master/hardware/arduino/arbalink/arbalink.ino)
+## 3) Firmware uploading
 
-2) If you have a different geometry than 15x10 (=150 pixels), update the macros `WIDTH 10` and `HEIGHT 15`
+3.1) Open the Arduino IDE again and click on File > Examples > Arbalet > Arbalink. 
+Arbalink is the Arbalet SDK. Press Ctrl + U to compile it and upload it. If you have already executed successfully the sample, this step should be a matter of formality. Unless you have built a table with a peculiar geometry (i.e. not 15x10 pixels) which requires a very last step, "Upload successful" means you're done and ready to run Arbalet programs and games :)
 
-3) If you have changed the default pin to plug the LED strip (default = 12), update `PololuLedStrip<12> ledStrip;`
-
-4) Press Ctrl+U to compile and upload the program
-
-5) If uploading is successful, your firmware is ready, you might need to create your configuration file below
-
-## Write a new configuration file (if applicable)
+## 4) Write a new configuration file (if applicable)
 There is only a default configuration file for the Arbalet Lack variant. You will need a new one only if you have built your table slightly differently or are in one of these case:
 * You have a greater or lower number of pixels than the default table (default = 150)
 * You have a different geometry (default = 15x10)
