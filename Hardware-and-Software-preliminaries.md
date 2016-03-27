@@ -17,7 +17,7 @@ If you are not familiar with Arduino you might want to follow some Arduino tutor
 ~/Arbalet $ git clone --recursive https://github.com/arbalet-project/arbasdk.git
 ~/Arbalet $ git clone https://github.com/arbalet-project/arbapps.git
 ~/Arbalet $ git clone https://github.com/arbalet-project/arbadoc.git
-
+```
 2.2) The libraries are located in the `arbasdk` repository we have just cloned, under the path [arbasdk/hardware/arduino](https://github.com/arbalet-project/arbasdk/tree/master/hardware/arduino). Move or link (`ln -s`) independently each library folder to your Arduino libraries folder (`~/sketchbook/libraries/` on Linux). Do not nest them, this is unsupported by the IDE. On Linux you must end up with the following folders:
 ```
 ~/sketchbook/libraries/Adafruit_NeoPixel
