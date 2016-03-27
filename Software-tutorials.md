@@ -34,15 +34,14 @@ Then open your `git scm` prompt, and you can git clone the repositories to your 
 > Yet to be tested and written
 
 ## Install the SDK
-Start by cloning (or better, forking and cloning your own fork) the repos, open a terminal and type:
+You should have cloned the repositories already, prior to firmware uploading. In not, open a terminal and type:
 ```
 ~ $ mkdir Arbalet && cd Arbalet
-~/Arbalet $ git clone https://github.com/arbalet-project/arbasdk.git
+~/Arbalet $ git clone --recursive https://github.com/arbalet-project/arbasdk.git
 ~/Arbalet $ git clone https://github.com/arbalet-project/arbapps.git
 ~/Arbalet $ git clone https://github.com/arbalet-project/arbadoc.git
 ```
-
-Then go to the sdk and install it as well as all its dependencies with `pip`:
+Then go to the SDK and install it as well as all its dependencies with `pip`:
 ```
 ~/Arbalet $ cd arbasdk
 ~/Arbalet/arbasdk $ sudo python setup.py install # You will be asked for your password to install these packages)
