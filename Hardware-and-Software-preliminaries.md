@@ -1,8 +1,11 @@
 # Hardware and Software preliminaries
-These step will ensure that hardware and software communicate properly before running more complicated programs. After checking the hardware, uploading the firmware and, if applicable, writing a new configuration file, you will be able to follow the Software tutorials. Let's start by some verifications...
 
-## Preliminary test of the strip
-You should follow this test once you have built the hardware to detect any default in your assembly before going further and it becomes less easy to fix the hardware problems.
+In this step we:
+
+- Test that we are able to drive the LED strip, implying that our electronic board and LED strip soldering both work (steps 1 and 2) 
+- Upload the Arbalet firmware onto Arduino (step 3 and optional step 4)
+
+As mentioned in the assembly guidelines, you should at least run these tests (steps 1 and 2) after soldering the pieces of LED strips as well as the electronic board to detect any default in your assembly before going further and it becomes less easy to fix hardware problems.
 
 ### 1) Install Arduino drivers and the Arduino IDE
 [Install the Arduino software (drivers and IDE)](https://www.arduino.cc/en/Main/Software).
