@@ -30,7 +30,6 @@ To keep in touch: [![Follow @arbalet_project on Twitter](https://raw.githubuserc
 
 * Home (you're there)
 * [[Arbalet usages]]
-* [[Hardware and Software overview]]
 * [[Build your own]] (not applicable if you run the simulation)
 * [[Hardware and Software preliminaries]] (not applicable if you run the simulation)
 * [[Software tutorials]]
@@ -49,3 +48,4 @@ Planned improvements and ideas...
 * [Pixelated bar](www.youtube.com/watch?v=_NEK5YwKGKk)
 * [Open source bench homemade with palettes](http://xuv.be/uH-bench-open-source-public-bench.html)
 * [Java library for Launchpad](https://github.com/OlivierCroisier/LP4J)
+* [Ikea-hacking: Spectrum analyser](http://makezine.com/projects/ikea-music-table/)
