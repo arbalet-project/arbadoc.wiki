@@ -3,11 +3,13 @@
 In this step, we will get familiar with the Arbalet software environment. Although this step generally occurs after having built the table, there is no obligation since the table can be simulated. So if you're still hesitating to buy the components or are waiting for your electronic order to be shipped you can also follow this software guide and start executing applications in simulation. 
 
 ## Software requirements
+### Best support on Linux
 As we write this guide, Linux is the only tested and approved OS. But Windows should be tested soon coming with minor developments to make the SDK compatible. If you haven't chosen a Linux distribution yet, Debian-based distros (Ubuntu, Linux Mint, Raspbian for Raspberry, and others) are generally a good choice for a simpler use and a tremendous community for support. Otherwise you already-installed distro will be just fine.
 
-We are currently testing Raspberry Pi. Most applications work well on a RPi 2, with some minor computing power issues. Suggestions around simplifying the SDK implementation to make it less CPU time consuming are open! The `Arbapixel` class has been already much simplified in that sense, another tracks would be to avoid threads that cannot benefit from multiple CPUs in python.
-
 Before you start you must be familiar with basic use of the console/terminal of your distro (opening a prompt, typing commands, executing a python script, changing the current directory).
+
+### Python 2 and 3
+Arbalet SDK and apps v2.0 (branch `module` now merged into `master`) support Python 2 and Python 3 while release v1.1 supports only Python 2. This tuto is written for python 2 though, as installation of dependencies (and especially pygame) is much simpler with py2.
 
 ## OS-specific preliminaries
 ### Linux
@@ -27,8 +29,6 @@ Windows requires a bunch of tools to be manually installed, please download and 
 - [pycharm](https://www.jetbrains.com/pycharm/download/), not compulsory, but a nice (and free) Python IDE.
 
 Then open your `git scm` prompt, and you can git clone the repositories to your desired directory.
-
-**Note**: numpy is a dependency but has no binaries for Windows. It's currently volontarily omitted in the setup.py dependencies to avoid pip to fail. Arbalet apps that use numpy will not run.
 
 ### MacOS
 > Yet to be tested and written
@@ -65,7 +65,7 @@ Leave the `arbasdk` directory to go to the `arbapps` workspace now. All applicat
 Now let's talk about some common elements of all Arbalet applications.
 
 ### Files hierarchy
-They have their own folder each, with the main executable (inheriting from `Arbapp` we'll see that later on) easily distinguishable from other files or libs. Inside his app folder the developer is free to choose everything else (files, modules, included libraries, ...).
+They have their own folder each, with the main executable (inheriting from class `Application` we'll see that later on) easily distinguishable from other files or libs. Inside his app folder the developer is free to choose everything else (files, modules, included libraries, ...).
 
 ### Arguments
 Arbalet apps can be passed arguments, specific to this app or common to all apps. The latest are:
@@ -80,34 +80,39 @@ The following are common to all apps but less often used:
 
 For applications needing an input file (input video, song, text file, and so on), it is generally good to use the `--input` and `-i` flags. 
 
-Try now to execute the applications you want with the arguments you want, some examples:
-* `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py` with no argument will execute a swipe color animation in simulation only
-* This app accepts a `-t` argument to specific the type of animation, try for instance `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py -t flashes`
-* `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py -t gender -w -ng` will display the app with another type called `gender` to the table with no simulation view.
-* To get the list of accepted arguments add `-h`: `~/Arbalet/arbapps/ $ ./ColorDemonstrator/Colordemonstrator.py -h`
+### v1.1 -> v2.0 Release notes
+From v2.0 and above (branch `module`), Arbalet applications are now considered as Python modules, allowing application inheritance (illustrated with the snake AI for instance) and direct execution from any directory (no need to be in the `arbapps/` folder).
 
-Other examples:
-* Open the Tetris (currently only playable with a connected joystick, keyboard support to come soon): `~/Arbalet/arbapps/ $ ./Tetris/Tetris.py`
+That change makes execution of v2.0 applications slightly different though, they must be executed as modules with parameter `-m` and the full path must be provided (e.g. `python -m arbalet.apps.some.application --some-parameter=42`). It also requires all installed apps to have `__init__.py` and `__main__.py` files.
+
+Also the name of classes has been simplified and most arba* prefixes have been dropped.
+
+### Execution of Arbalet applications
+From any directory, try typing the following examples in a terminal and eventually provide some arguments to run applications and games:
+* `python -m arbalet.apps.colors` with no argument will execute a swipe color animation in simulation only
+* This app accepts a `-t` argument to specific the type of animation, try for instance `python -m arbalet.apps.colors -t flashes`
+* `python -m arbalet.apps.colors -t gender -w -ng` will display the app with another type called `gender` to the table with no simulation view (will fail in loop if no hardware is connected)
+* To get the list of accepted arguments you can tweak, add `-h` to any app: `python -m arbalet.apps.colors -h`
+* Play Tetris in simulation: `python -m arbalet.apps.tetris`
+* Play Snake in simulation: `python -m arbalet.apps.snake`
+* Visualize an AI playing Snake in simulation: `python -m arbalet.apps.snake.ai`
 * Download or generate a wave file and play it on the table with the musical spectrum analyser:
-`~/Arbalet/arbapps/ $ ./SpectrumAnalyser/SpectrumAnalyser.py -i my_music.wav`
-* Download any video and see if it gives nice color effects when played on the table with the pixeliser:
-`~/Arbalet/arbapps/ $ ./Pixeliser/Pixeliser.py -i my_video.mp4`
+`python -m arbalet.apps.spectrum -i my_music.wav`
 * Wanna play to *Guitar Hero* on your Arbalet table? Play to *Lights Hero*, hold your keyboard as a guitar and press keys F1 to F5 when notes are coming to the bumps (based on [*Frets on fire*](http://en.wikipedia.org/wiki/Frets_on_Fire):
-`~/Arbalet/arbapps/ $ ./LightsHero/LightsHero.py`
+`python -m arbalet.apps.lightshero`
+
+All individual applications are located into `arbalet.apps`, other binaries are present though in `arbalet.tools`, such as the application sequencer that runs all apps in a loop (sort of a demo mode):
+* Open the demo mode as is: `python -m arbalet.tools.sequencer`. Press joystick button `back` to change app or `start` to reset the game
+* Open the [snap server](https://github.com/arbalet-project/arbadoc/wiki/Meta-applications#arbasnap) for visual programming: `python -m arbalet.tools.snap` 
 
 ## Now I want to create my app...
-To summarize the SDK in 200 words, say that a *model* is a screenshot of the table at some time, a 2D matrix giving the color of each pixel called `Arbapixel`. In reality `Arbapixel` designates more a color than a pixel, beca sue it does not know it position in the grid, only the model does. But `Arbapixel` describes colors from a string or a RGB tuple, and allow to sum/multiply them. Arbalet applications are seen as individual executables, that can be scheduled with the program `Arbaloop`. Most of them inherit from the `Arbapp` class that provides everything you need to communicate with the table or the simulation. Including an `Arbamodel` that you must fill each time you need an update. This is only the visible part. Behind the curtain an isntance of `Arbapp` also owns an `Arbalet` instance, an object that only splits data to the simulator and/or the hardware. The simulator is `Arbasim` and connection to the hardware is made by `Arbalink`, that encodes the model into a 1D vector according to a configuration file describing the table, its number of pixels and their disposition.
-
-(A drawing would be nice here)
-
 To get familiar to the SDK, start by following the 3 basic tutorials. The tutorials are [interactive python notebooks](http://ipython.org/notebook.html) you could follow them online with the links below and copy/paste cells into an ipython session but you should instead go to the `arbadoc` repo that you have cloned and start a notebook session from there. In short:
 ```
-~ $ sudo apt-get install ipython-notebooks
-~ $ cd Arbalet/arbadoc/notebooks
-~/Arbalet/arbadoc/notebooks $ ipython notebook
+~ $ cd Arbalet/arbadoc/notebooks/en
+~/Arbalet/arbadoc/notebooks/en $ ipython notebook
 # Your browser should automatically open, click on the first tutorial
 ```
-We start by using Arbalet in an interactive ipython session that helps to understand all these classes presented here above, only after we package our app into an `Arbapp`.
+We start by using Arbalet in an interactive ipython session that helps to understand all these classes presented here above, only after we package our app into a `Application` class.
 
 * [1. Getting started](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/1.getting_started.ipynb)
 * [2. Pixels, size and colors](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/2.pixels_size_and_colors.ipynb)
