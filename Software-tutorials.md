@@ -46,6 +46,12 @@ Then go to the SDK and install it as well as all its dependencies with `pip`:
 ~/Arbalet $ cd arbasdk
 ~/Arbalet/arbasdk $ sudo python setup.py install # You will be asked for your password to install these packages)
 ```
+Since applications are also installable it is easier to do it now:
+```
+~/Arbalet $ cd arbapps
+~/Arbalet/arbapps $ sudo python setup.py install # You will be asked for your password to install these packages)
+```
+Installed applications will have the advantage of being executable from any directory.
 ### Issues during installation of the SDK
 > : 'ascii' codec can't encode character u'\xe9' in position 16: ordinal not in range(128)
 
@@ -58,28 +64,6 @@ If `pip` ends with another error, first identify which dependency cannot be sati
 Please [report us](Help, community and support) your difficulties so that we improve the installation procedure.
 
 ## Execute existing applications
-Leave the `arbasdk` directory to go to the `arbapps` workspace now. All applications are executable from there and must be created there:
-```
-~/Arbalet/arbasdk $ cd ../arbapps
-```
-Now let's talk about some common elements of all Arbalet applications.
-
-### Files hierarchy
-They have their own folder each, with the main executable (inheriting from class `Application` we'll see that later on) easily distinguishable from other files or libs. Inside his app folder the developer is free to choose everything else (files, modules, included libraries, ...).
-
-### Arguments
-Arbalet apps can be passed arguments, specific to this app or common to all apps. The latest are:
-* `--hardware` or `-w`: This will cause the SDK trying to connect to the physical table. Pass this argument if your laptop is  directly connected to the table via USB.
-* `--no_gui` or `-ng`: By default a simulated view of the table displays on screen, whether you are connected to the physical table or not. If you do not want such simulation, pass this argument. This is useful to save CPU time or when running headless.
-
-The following are common to all apps but less often used:
-* `--config` or `-c`: If you have built a custom table you need to tell the SDK how your table geometry is with a config file. Give a file name to this argument if you do not want to use the default 150 pixels table.
-* `--brightness` or `-b`: Attenuate the table brightness. In the dark full brightness (`-b 1.0`) may be aggressive for our poor eyes, pass a float like `-b 0.15` to decrease luminosity. This may crenelate the colors and produce visible defaults. 
-* `--server` or `-s`: This argument allow to stream the display over the network to an `Arbaserver` instance running on another laptop that is itself connected to the table. Example: A Raspberry Pi running the `Arbaserver` app is connected to the table and to your network switch. Several clients can connect to the RPi using its IP address `--server 192.168.0.11` to share the table. `Arbaserver` is yet experimental, currently several clients will end up to bad results.
-* `--factor_sim` or `-f`: This argument specify the size of the simulated table. This is the size of a side of a single pixel. Default = 30.
-
-For applications needing an input file (input video, song, text file, and so on), it is generally good to use the `--input` and `-i` flags. 
-
 ### v1.1 -> v2.0 Release notes
 From v2.0 and above (branch `module`), Arbalet applications are now considered as Python modules, allowing application inheritance (illustrated with the snake AI for instance) and direct execution from any directory (no need to be in the `arbapps/` folder).
 
@@ -87,7 +71,7 @@ That change makes execution of v2.0 applications slightly different though, they
 
 Also the name of classes has been simplified and most arba* prefixes have been dropped.
 
-### Execution of Arbalet applications
+### Examples to run applications and games
 From any directory, try typing the following examples in a terminal and eventually provide some arguments to run applications and games:
 * `python -m arbalet.apps.colors` with no argument will execute a swipe color animation in simulation only
 * This app accepts a `-t` argument to specific the type of animation, try for instance `python -m arbalet.apps.colors -t flashes`
@@ -104,6 +88,19 @@ From any directory, try typing the following examples in a terminal and eventual
 All individual applications are located into `arbalet.apps`, other binaries are present though in `arbalet.tools`, such as the application sequencer that runs all apps in a loop (sort of a demo mode):
 * Open the demo mode as is: `python -m arbalet.tools.sequencer`. Press joystick button `back` to change app or `start` to reset the game
 * Open the [snap server](https://github.com/arbalet-project/arbadoc/wiki/Meta-applications#arbasnap) for visual programming: `python -m arbalet.tools.snap` 
+
+### Arguments
+Arbalet apps can be passed arguments, specific to this app or common to all apps. The latest are:
+* `--hardware` or `-w`: This will cause the SDK trying to connect to the physical table. Pass this argument if your laptop is  directly connected to the table via USB.
+* `--no_gui` or `-ng`: By default a simulated view of the table displays on screen, whether you are connected to the physical table or not. If you do not want such simulation, pass this argument. This is useful to save CPU time or when running headless.
+
+The following are common to all apps but less often used:
+* `--config` or `-c`: If you have built a custom table you need to tell the SDK how your table geometry is with a config file. Give a file name to this argument if you do not want to use the default 150 pixels table.
+* `--brightness` or `-b`: Attenuate the table brightness. In the dark full brightness (`-b 1.0`) may be aggressive for our poor eyes, pass a float like `-b 0.15` to decrease luminosity. This may crenelate the colors and produce visible defaults. 
+* `--server` or `-s`: This argument allow to stream the display over the network to an `Arbaserver` instance running on another laptop that is itself connected to the table. Example: A Raspberry Pi running the `Arbaserver` app is connected to the table and to your network switch. Several clients can connect to the RPi using its IP address `--server 192.168.0.11` to share the table. `Arbaserver` is yet experimental, currently several clients will end up to bad results.
+* `--factor_sim` or `-f`: This argument specify the size of the simulated table. This is the size of a side of a single pixel. Default = 30.
+
+For applications needing an input file (input video, song, text file, and so on), it is generally good to use the `--input` and `-i` flags. 
 
 ## Now I want to create my app...
 To get familiar to the SDK, start by following the 3 basic tutorials. The tutorials are [interactive python notebooks](http://ipython.org/notebook.html) you could follow them online with the links below and copy/paste cells into an ipython session but you should instead go to the `arbadoc` repo that you have cloned and start a notebook session from there. In short:
