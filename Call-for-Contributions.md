@@ -1,4 +1,4 @@
-# Call for contributions
+# Open calls
 These elements can be handled by anyone willing to contribute to the project, and transferred to the community by opening a Pull Request after having implemented the feature.
 
 * `[Software][New]` There's no **pong** for Arbalet, only a [very old GIF](https://twitter.com/arbalet_project/status/701400301169995777), what about implementing one? For example with options: Single player, 2 Players, 4 Players (One player on each table side), ...
