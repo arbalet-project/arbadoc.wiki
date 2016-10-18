@@ -40,7 +40,7 @@ In case of issue:
 * [[Help, community and support]]
 
 Planned improvements and ideas...
-* [[TODO list]]: Known bugs, future improvements and features
+* [[Call for Contributions]]: If you want to participate to the project
 * [[Ideas of applications]]: You want to code your own app but need inspiration
 * [Projets d'amélioration](../Projets étudiants 2016) (french page): Projects for students or makers
 
