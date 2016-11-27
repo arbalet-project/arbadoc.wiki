@@ -16,7 +16,7 @@ Arbalet SDK and apps v2.0 (branch `module` now merged into `master`) support Pyt
 The only officially tested Linux platforms are: Ubuntu 14.04 x64, Linux Mint x64 but installation should go well for all other Linux platforms.
 On Debian-based systems:
 ```
-sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-alsaaudio
+sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-alsaaudio python-dev
 ```
 
 ### Windows
