@@ -11,7 +11,6 @@ These elements can be handled by anyone willing to contribute to the project, an
 * `[Software][New][Tetris AI]` What about a self-playing Tetris? Similarly to the Snake AI, implement a AI for Tetris game by overloading the Tetris app (Might be a complex algorithmic problem)
 * `[Software][New]` There are many other Python apps to develop, see a list of ideas [here](https://github.com/arbalet-project/arbadoc/wiki/Ideas-of-applications)
 * `[Documentation]` Find the simplest way to install the software on Windows, (incomplete draft [here](https://github.com/arbalet-project/arbadoc/wiki/Software-tutorials#windows)) and write the installation procedure
-* `[Hardware]` Use the Raspberry Pi's GPIO ports instead of an Arduino connected to a PC, can be made as a new class subclassing [Arbalink](https://github.com/arbalet-project/arbasdk/blob/master/arbalet/core/arbalink.py) (other credit-card computers are also usable...)
 * [Hardware] Add a small TFT screen to display scores and user instructions
 
 # More advanced contributions
@@ -39,6 +38,7 @@ These contributions are more advanced, and althought they are open to anyone, th
 
 
 # Done stuff
+* `[Hardware]` Use the Raspberry Pi's GPIO ports instead of an Arduino connected to a PC, can be made as a new class subclassing [Arbalink](https://github.com/arbalet-project/arbasdk/blob/master/arbalet/core/arbalink.py) (other credit-card computers are also usable...)
 * [Tetris] some touchdowns are detected abnormally in the middle/corner of the grid and not cancelled [dea8468e5f290ca83c55ac8da8846843dd9c2b45]
 * [Arbapixel] Save CPU and memory time for operators __mul__ and other [ae02df5fb5a5d8a7d1c0065ce583cf7abe91a108 Could probably do even better]
 * [Software] Arbapp: using only the embedded model can lead to some unexpected behaviours when it is currently filled but not yet ready it can be pushed to the table anyway: solution = lock? [b04029fdc14fa486280fe43b79950cdfe267337b]
