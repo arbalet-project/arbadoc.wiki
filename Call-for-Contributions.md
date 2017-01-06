@@ -10,6 +10,7 @@ These elements can be handled by anyone willing to contribute to the project, an
 * `[Software][Improvement][Lights Hero]`: Lights Hero is only able to play one song of the Frets-on-Fire game at the moment, whose file path is hardcore in the Python script. The particularity of this song is that it has no MIDI events of type `SetTempoEvent` meaning that the tempo is constant and simpler to read, unlike many other MIDI files  This CfC is: Extend compatibility of Lights Hero to other songs and accept a path to a song folder in argument ([Relevant portion of code](https://github.com/arbalet-project/arbapps/blob/master/arbalet/apps/lightshero/song.py#L47-L49))
 * `[Software][New][Tetris AI]` What about a self-playing Tetris? Similarly to the Snake AI, implement a AI for Tetris game by overloading the Tetris app (Might be a complex algorithmic problem)
 * `[Software][New]` There are many other Python apps to develop, see a list of ideas [here](https://github.com/arbalet-project/arbadoc/wiki/Ideas-of-applications)
+* `[Software][Arduino]`: Save memory on the microcontroller to run any number of LEDs [ideas here](https://wp.josh.com/2014/05/13/ws2812-neopixels-are-not-so-finicky-once-you-get-to-know-them/)
 * `[Documentation]` Find the simplest way to install the software on Windows, (incomplete draft [here](https://github.com/arbalet-project/arbadoc/wiki/Software-tutorials#windows)) and write the installation procedure
 * [Hardware] Add a small TFT screen to display scores and user instructions
 
