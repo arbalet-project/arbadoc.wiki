@@ -17,10 +17,8 @@ These elements can be handled by anyone willing to contribute to the project, an
 # More advanced contributions
 These contributions are more advanced, and althought they are open to anyone, they are more likely to be done by the project's maintainer.
 ## Bugs and Issues
-* [Hardware]  Even when not driven, the blue color is never really stable and flashes somehow:
-* [Software][Arbasim] Some pygame/pulseaudio thread burns the CPU ([Mint bug report](https://bugs.launchpad.net/linuxmint/+bug/1451614)) bug spotted in Mint 17 Qiana + Ubuntu 14.04
-* [arbasdk setup.py] cv2 dependency: installable via pip?
-* [Arbaloop] In some rare cases, it refuses to take into account SIGTERM (the same pygame bug again...?)
+* [Software] Replace pygame events by `python-sdl2` in event manager + in Lights Hero so that no X instance is needed. Lights Hero isn't able to run on the Pi unless we start X otherwise. Changing event manager will require to update apps also (Tetris, snake reading joystick inputs).
+* [arbasdk/arbapps setup.py] cv2/PIL/midi dependencies: installable via pip?
 
 ## Missing features
 ### High priority and/or short-term
@@ -35,10 +33,11 @@ These contributions are more advanced, and althought they are open to anyone, th
 * [Software] Sub-pixel grouping feature in the config file for huge surfaces with bigger pixels
 * [Software] Address non-RGB strips
 * [Software] Django-based Web UI for Arbalet for Home
-* [Software] High-level graphical designer, such as (stickaz studio)[http://www.stickaz.com/fr/studio] to draw arbamodels and even animate them without Python code. 
+* [Software] High-level graphical designer, such as [stickaz studio](http://www.stickaz.com/fr/studio) to draw arbamodels and even animate them without Python code. 
 
-
-# Done stuff
+# History of closed contributions
+## Done stuff
+* [Arbaloop] In some rare cases, it refuses to take into account SIGTERM (the same pygame bug again...?) [Used SIGINT to nicely close apps 704af2bd19d87efa7b6ad9c2d2042af074e45e3c]
 * `[Hardware]` Use the Raspberry Pi's GPIO ports instead of an Arduino connected to a PC, can be made as a new class subclassing [Arbalink](https://github.com/arbalet-project/arbasdk/blob/master/arbalet/core/arbalink.py) (other credit-card computers are also usable...)
 * [Tetris] some touchdowns are detected abnormally in the middle/corner of the grid and not cancelled [dea8468e5f290ca83c55ac8da8846843dd9c2b45]
 * [Arbapixel] Save CPU and memory time for operators __mul__ and other [ae02df5fb5a5d8a7d1c0065ce583cf7abe91a108 Could probably do even better]
@@ -55,3 +54,9 @@ These contributions are more advanced, and althought they are open to anyone, th
 * Write the "Build your own" wiki page and drawings, some clues for drawings: [Inkscape tracing module 3D->SVG](http://tavmjong.free.fr/INKSCAPE/MANUAL/html/Trace.html)
 * [Arbachar/Arbatext] Think about integrating text display inside the SDK
 * [Spectrum Analyser] compute the max level (= the divider) to scale automatically to weak or loud musics
+
+## Self-fixed or unsolvable
+These TODOs have been fixed by 3rd party software updates or are just unsolvable.
+* [Hardware]  Even when not driven, the blue color is never really stable and flashes somehow [Depends on the WS2812B quality]
+* [Software][Arbasim] Some pygame/pulseaudio thread burns the CPU ([Mint bug report](https://bugs.launchpad.net/linuxmint/+bug/1451614)) bug spotted in Mint 17 Qiana + Ubuntu 14.04 [updated and solved since this time]
+
