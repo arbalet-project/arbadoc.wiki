@@ -14,6 +14,13 @@ However if the message is printed in loop it means that your Arduino is not foun
 #### [Errno 13] Permission denied: '/dev/ttyACM0'
 You may experience this error if your user is not allowed to access the serial ports. Try starting the program with root access as a quick fix (or by preceding the command by `sudo`) and consider adding your user to the `uucp` group.
 
+### I can't see the Arbalet-related libraries in the Arduino IDE
+The libraries are normally linked when you install the Arbalet SDK but linking might have failed. In that case you can correct links manually. The libraries are located in the `arbasdk` repository, under the path [arbasdk/hardware/arduino](https://github.com/arbalet-project/arbasdk/tree/master/hardware/arduino). Move or link (`ln -s`) independently each library folder to your Arduino libraries folder (`~/sketchbook/libraries/` on Linux). Do not nest them, this is unsupported by the IDE. On Linux you must end up with the following folders:
+```
+~/sketchbook/libraries/Adafruit_NeoPixel
+~/sketchbook/libraries/Arbalet
+```
+
 ### Some pixels seem inverted
 If you feel that the lit pixels are not at the right place e.g. rows and columns are inverted, you might have a mapping issue, which is actually a software issue. Following strictly the wiring described in the assembly guidelines with the same number of pixels should not lead to this issue but it would happen if you wired the LED strips differently or if you have a different number of pixels (the default table has 150 pixels). In that case you must generate a configuration file for your device.
 
