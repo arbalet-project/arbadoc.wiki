@@ -6,7 +6,7 @@ In this step we upload the Arbalet firmware onto Arduino.
 ### 1) Install Arduino drivers and the Arduino IDE
 [Install the Arduino software (drivers and IDE)](https://www.arduino.cc/en/Main/Software).
 
-If you're running Linux, just type `sudo apt-get install arduino` in a terminal and you're done!
+If you're running Linux, just type `sudo apt-get install arduino` in a terminal and you're done, you can then type `arduino` to open the IDE.
 
 Open the Arduino IDE that you have installed. This IDE allows you to code programs in Processing language, and to upload them onto the microcontroller.
 
