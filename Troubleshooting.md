@@ -12,7 +12,12 @@ Recall that the SDK may be allowed by the configuration file to try several port
 However if the message is printed in loop it means that your Arduino is not found. Open the Arduino IDE and click on Tools > Serial ports. Here are listed the Arduino recognized on your system. If the list is empty then make sure the Arduino driver is installed on your system. If there is an address and it's different than the one reported by the error message, you may [edit the configuration file](Hardware-and-Software-preliminaries#write-a-new-configuration-file-if-applicable) to change its address by the one reported by the Arduino IDE.
 
 #### [Errno 13] Permission denied: '/dev/ttyACM0'
-You may experience this error if your user is not allowed to access the serial ports. Try starting the program with root access as a quick fix (or by preceding the command by `sudo`) and consider adding your user to the `uucp` group.
+You may experience this error if your user is not allowed to access the serial ports. Try starting the program with root access as a quick fix (or by preceding the command by `sudo`) and consider adding your user to `uucp` and `dialout` groups. The commands hereafter will reboot your computer after this change:
+```
+sudo adduser `whoami` uucp
+sudo adduser `whoami` dialout
+sudo reboot
+```
 
 ### I can't see the Arbalet-related libraries in the Arduino IDE
 The libraries are normally linked when you install the Arbalet SDK but linking might have failed. In that case you can correct links manually. The libraries are located in the `arbasdk` repository, under the path [arbasdk/hardware/arduino](https://github.com/arbalet-project/arbasdk/tree/master/hardware/arduino). Move or link (`ln -s`) independently each library folder to your Arduino libraries folder (`~/sketchbook/libraries/` on Linux). Do not nest them, this is unsupported by the IDE. On Linux you must end up with the following folders:
