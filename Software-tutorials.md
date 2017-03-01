@@ -4,37 +4,27 @@ In this step, we will get familiar with the Arbalet software environment. Althou
 
 ## Software requirements
 ### Best support on Linux
-As we write this guide, Linux is the only tested and approved OS. But Windows should be tested soon coming with minor developments to make the SDK compatible. If you haven't chosen a Linux distribution yet, Debian-based distros (Ubuntu, Linux Mint, Raspbian for Raspberry, and others) are generally a good choice for a simpler use and a tremendous community for support. Otherwise you already-installed distro will be just fine.
-
-Before you start you must be familiar with basic use of the console/terminal of your distro (opening a prompt, typing commands, executing a python script, changing the current directory).
+To run Arbalet you must be familiar in working with a Linux environment. There is no official support for Windows or MacOS at the moment, although it might be easy to install by fiddling a bit. 
 
 ### Python 2 and 3
-Arbalet SDK and apps v2.0 (branch `module` now merged into `master`) support Python 2 and Python 3 while release v1.1 supports only Python 2. This tuto is written for python 2 though, as installation of dependencies (and especially pygame) is much simpler with py2.
+Arbalet SDK and apps > v2.0 support Python 2 and Python 3 while release v1.1 supports only Python 2. This tuto is written for python 2 though, as installation of dependencies (and especially pygame) is much simpler with py2.
 
-## OS-specific preliminaries
-### Linux
-The only officially tested Linux platforms are: Ubuntu 14.04 x64, Linux Mint x64 but installation should go well for all other Linux platforms.
-On Debian-based systems:
+## Install the dependencies
+The only officially tested Linux platforms are: Ubuntu 14.04 x64, Ubuntu 16.04, Linux Mint x64, Raspbian Jessie but installation should go well for all other Linux platforms.
+
+### For Raspberry Pi
+If you are installing Arbalet on a Raspbian (for Raspberry Pi 2 or 3 without using Arduino), [this process](https://github.com/arbalet-project/arbapi) will help you setting up your Pi.
+
+The default configuration considers that you're using the `SPI MOSI (GPIO 10)` pin to connect your LED strips. However you might experience artifacts (flashes) with this technique. You can modify the [configuration file](https://github.com/arbalet-project/arbasdk/tree/master/arbalet/config) to use an Arduino instead, or PWM on `GPIO 18` (WIP, but requires root access).  
+
+### Other Debian-based distros
+For other distros connecting to hardware with Arduino, installing these packages from system repositories will make faster and easier the rest of the setup: 
 ```
-sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-alsaaudio python-dev
+sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-pyaudio python-dev
 ```
 
-### Windows
-Windows requires a bunch of tools to be manually installed, please download and install:
-- [Python 2.7](http://www.activestate.com/activepython/downloads): You should should a 32bit version of python since the package python/SDL/pygame seems not yet compatible with 64bit. Or try a 64bit pipeline at your own risk, a sign of incompatibility could be an ImportError or any error related to a DLL at runtime.
-- [git](https://git-scm.com/download/win): in `Line ending conventions` choose `Checkout Windows style and commit Unix style`
-- [pygame](http://www.pygame.org/download.shtml) for python 2.7
-- [PyAudio](https://people.csail.mit.edu/hubert/pyaudio/) for python 2.7
-- [The Arduino package for Windows](http://www.arduino.cc/en/Main/Software) IDE + drivers: After installing make sure that the device manager does not report that the device has no assigned driver. Not compuslory if you intend to run programs in simulation only without the `--hardware` flag.
-- [pycharm](https://www.jetbrains.com/pycharm/download/), not compulsory, but a nice (and free) Python IDE.
-
-Then open your `git scm` prompt, and you can git clone the repositories to your desired directory.
-
-### MacOS
-> Yet to be tested and written
-
-## Install the SDK
-You should have cloned the repositories already, prior to firmware uploading. In not, open a terminal and type:
+## Install the SDK and apps
+You should have cloned the repositories already, prior to firmware uploading. If not, open a terminal and type:
 ```
 ~ $ mkdir Arbalet && cd Arbalet
 ~/Arbalet $ git clone --recursive https://github.com/arbalet-project/arbasdk.git
@@ -52,26 +42,20 @@ Since applications are also installable it is easier to do it now:
 ~/Arbalet/arbapps $ sudo python setup.py install # You will be asked for your password to install these packages)
 ```
 Installed applications will have the advantage of being executable from any directory.
-### Issues during installation of the SDK
-> : 'ascii' codec can't encode character u'\xe9' in position 16: ordinal not in range(128)
-
-In case of `UnicodeEncodeError` make sure your session name does not contain anything but ASCII chars, setuptools doesn't like non-ASCII that much.
-
-> Any other error
-
-If `pip` ends with another error, first identify which dependency cannot be satisfied. The PIL (Python Imaging Library/Image/imaging) is often source of errors. Try to install the faulty package as a precompiled version from your package manager (aptitude, apt-get, yum, homebrew, ...). If installation seems too hard and you want to go fast, disable the faulty package listed in the `install_requires=` clause of `setup.py`; only `pygame` is the very minimum requirement you really can't omit, if it's the faulty package, install it [from the website](http://www.pygame.org/download.shtml). If you need so [ask for help](Help, community and support). Otherwise  the SDK is installed on your computer and you're ready to continue!
-
-Please [report us](Help, community and support) your difficulties so that we improve the installation procedure.
 
 ## Execute existing applications
-### v1.1 -> v2.0 Release notes
-From v2.0 and above (branch `module`), Arbalet applications are now considered as Python modules, allowing application inheritance (illustrated with the snake AI for instance) and direct execution from any directory (no need to be in the `arbapps/` folder).
+### General form
+Once your SDK is installed, running a game or a light animation consists into typing a Python command on the form:
+```
+python -m arbalet.apps.some.application --some-parameter=42 --hardware --no-gui
+```
+In short:
+* `arbalet.apps.some.application` is the hierarchical module path of the app
+* Depending on the app, it may accept different optional or compulsory parameters, adding `--help` as paraamter will describe you the specific parameters of this app
+* Optional parameter `--no-gui` (same as `-ng`) tells Arbalet you don't want a simulation window to pop up
+* Optional parameter `--hardware` (same as `-w`) tells Arbalet you want to connect to the real hardware (requires that you have built and connected it!) using the technique described in the configuration file
 
-That change makes execution of v2.0 applications slightly different though, they must be executed as modules with parameter `-m` and the full path must be provided (e.g. `python -m arbalet.apps.some.application --some-parameter=42`). It also requires all installed apps to have `__init__.py` and `__main__.py` files.
-
-Also the name of classes has been simplified and most arba* prefixes have been dropped.
-
-### Examples to run applications and games
+### Concrete Examples to run applications and games
 From any directory, try typing the following examples in a terminal and eventually provide some arguments to run applications and games:
 * `python -m arbalet.apps.colors` with no argument will execute a swipe color animation in simulation only
 * This app accepts a `-t` argument to specific the type of animation, try for instance `python -m arbalet.apps.colors -t flashes`
@@ -80,8 +64,8 @@ From any directory, try typing the following examples in a terminal and eventual
 * Play Tetris in simulation: `python -m arbalet.apps.tetris`
 * Play Snake in simulation: `python -m arbalet.apps.snake`
 * Visualize an AI playing Snake in simulation: `python -m arbalet.apps.snake.ai`
-* Download or generate a wave file and play it on the table with the musical spectrum analyser:
-`python -m arbalet.apps.spectrum -i my_music.wav`
+* Start playing a song in your favorite music player, and enjoy it on the table with the musical spectrum analyser:
+`python -m arbalet.apps.spectrum`
 * Wanna play to *Guitar Hero* on your Arbalet table? Play to *Lights Hero*, hold your keyboard as a guitar and press keys F1 to F5 when notes are coming to the bumps (based on [*Frets on fire*](http://en.wikipedia.org/wiki/Frets_on_Fire):
 `python -m arbalet.apps.lightshero`
 
