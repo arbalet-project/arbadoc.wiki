@@ -29,6 +29,13 @@ The libraries are normally linked when you install the Arbalet SDK but linking m
 ### Some pixels seem inverted
 If you feel that the lit pixels are not at the right place e.g. rows and columns are inverted, you might have a mapping issue, which is actually a software issue. Following strictly the wiring described in the assembly guidelines with the same number of pixels should not lead to this issue but it would happen if you wired the LED strips differently or if you have a different number of pixels (the default table has 150 pixels). In that case you must generate a configuration file for your device.
 
+### `UnicodeEncodeError` occurs when installing the SDK
+```
+: 'ascii' codec can't encode character u'\xe9' in position 16: ordinal not in range(128)
+```
+
+In case of `UnicodeEncodeError` make sure your session name does not contain anything but ASCII chars, setuptools doesn't like non-ASCII that much.
+
 ## Hardware
 ### No pixel lights
 Follow diagnostics in this order:
