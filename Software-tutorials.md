@@ -2,14 +2,26 @@
 ## Introduction
 In this step, we will get familiar with the Arbalet software environment. Although this step generally occurs after having built the table, there is no obligation since the table can be simulated. So if you're still hesitating to buy the components or are waiting for your electronic order to be shipped you can also follow this software guide and start executing applications in simulation. 
 
-## Software requirements
-### Best support on Linux
-To run Arbalet you must be familiar in working with a Linux environment. There is no official support for Windows or MacOS at the moment, although it might be easy to install by fiddling a bit. 
+## Install procedure
+### Windows
+Windows support is still experimental, but main features should work. It requires a bunch of libs and then works similarly than Linux from command line. Here are the instructions: 
 
-### Python 2 and 3
-Arbalet SDK and apps > v2.0 support Python 2 and Python 3 while release v1.1 supports only Python 2. This tuto is written for python 2 though, as installation of dependencies (and especially pygame) is much simpler with py2.
+* Install [python for Windows](https://www.python.org/downloads/windows/)
+* Install [git for Windows](https://git-scm.com/download/win)
+* Install [pygame for Windows](http://pygame.org/download.shtml), the latest version for python 2.7 will be fine
 
-## Install the dependencies
+Then open the "_git bash prompt_" from the icon in your Windows menu. It opens a prompt, with most of the built-in Unix tools installed. Continue by installing the dependencies with pip, by copy/pasting these in the Bash terminal:
+
+* `pip install ipython` (Press ENTER to execute the command)
+
+You can then follow the rest of this tuto from the Bash prompt as if you were on Linux, with two remarks:
+
+* If you get errors when cloning the repositories, please eliminate the `.git` part in the URL and retry
+* Always eliminate the `sudo` keyword in commands, it does not exist on Windows
+
+Then jump to [Install the SDK and apps](#install-the-sdk-and-apps).
+
+### Linux
 The only officially tested Linux platforms are: Ubuntu 14.04 x64, Ubuntu 16.04, Linux Mint x64, Raspbian Jessie but installation should go well for all other Linux platforms.
 
 ### For Raspberry Pi
@@ -18,6 +30,8 @@ If you are installing Arbalet on a Raspbian (for Raspberry Pi 2 or 3 without usi
 The default configuration considers that you're using the `SPI MOSI (GPIO 10)` pin to connect your LED strips. However you might experience artifacts (flashes) with this technique. You can modify the [configuration file](https://github.com/arbalet-project/arbasdk/tree/master/arbalet/config) to use an Arduino instead, or PWM on `GPIO 18` (WIP, but requires root access).  
 
 ### Other Debian-based distros
+
+
 For other distros connecting to hardware with Arduino, installing these packages from system repositories will make faster and easier the rest of the setup: 
 ```
 sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-pyaudio python-dev
