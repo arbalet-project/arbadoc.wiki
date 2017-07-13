@@ -45,7 +45,7 @@ Planned improvements and ideas...
 * [Projets d'amélioration](../Projets étudiants 2016) (french page): Projects for students or makers
 
 # Useful related links
-* [Pixelated bar](www.youtube.com/watch?v=_NEK5YwKGKk)
+* [Pixelated bar](http://www.youtube.com/watch?v=_NEK5YwKGKk)
 * [Open source bench homemade with palettes](http://xuv.be/uH-bench-open-source-public-bench.html)
 * [Java library for Launchpad](https://github.com/OlivierCroisier/LP4J)
 * [Ikea-hacking: Spectrum analyser](http://makezine.com/projects/ikea-music-table/)
