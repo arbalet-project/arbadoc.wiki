@@ -1,4 +1,7 @@
 # Help, community and support
+## General discussion about Arbalet and Pixel Art
+Join us on [our forum](http://talk.arbalet-project.org/). There is a [Community category](http://talk.arbalet-project.org/c/community) so that you can share your own work and pictures.
+
 ## Github tickets, for technical questions and issues
 Please post all technical questions using [github issues](https://github.com/arbalet-project/arbapps/issues) to get visible to all people interested into Arbalet.
 
