@@ -34,7 +34,7 @@ The default configuration considers that you're using the `SPI MOSI (GPIO 10)` p
 
 For other distros connecting to hardware with Arduino, installing these packages from system repositories will make faster and easier the rest of the setup: 
 ```
-sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-pyaudio python-dev
+sudo apt-get install git python2.7 python-setuptools ipython-notebook python-pygame python-numpy python-xlib python-bottle python-opencv python-pyaudio libportaudio-dev python-dev
 ```
 
 ## Install the SDK and apps
