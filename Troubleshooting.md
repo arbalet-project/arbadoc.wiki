@@ -1,11 +1,16 @@
 # Troubleshooting
 ## Software
-### A message is printed once in the terminal and the program exits
-## ImportError: No module named arbasdk
+### An error message appears in the terminal and the LEDs don't light up
+#### ImportError: No module named arbasdk
 This import error means that you are trying to execute Arbalet applications without having installed the Arbalet SDK first. You just need 30 seconds to do so, follow [instructions](../Software-tutorials#install-the-sdk).
 
-### A message is printed in loop in the terminal
-This message is printed by `Arbalink`, the thread in charge of sending the view to the Arduino device.
+#### ValueError: Expected command H, got (0)
+This message means your Arduino does not reply to Python's requests.
+
+1. Make sure you have [uploaded the firmware](https://github.com/arbalet-project/arbadoc/wiki/Hardware-and-Software-preliminaries#3-firmware-uploading) on the Arduino and that step was successful
+3. Make sure your device name is correct: take note of the device name in the Arduino IDE in Tools > serial ports and add it to this [list of Arbalet devices](https://github.com/arbalet-project/arbasdk/blob/master/arbalet/config/config150.json#L5), then re-install arbasdk using `setup.py`.
+4. Check that Arduino answers properly, plus it to your computer and type `screen /dev/ttyACM0` in a terminal. You should see a `H` character being printed on screen every 5 sec. If it does not, Arduino's firmware does not work properly.
+
 #### [Errno 2] No such file or directory: '/dev/ttyACM0'
 Recall that the SDK may be allowed by the configuration file to try several ports until success. Testing several ports might briefly print a `No such file or directory` error. If the program runs despite of this message, ignore the error.
 
