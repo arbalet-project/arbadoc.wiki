@@ -42,7 +42,6 @@ In case of issue:
 Planned improvements and ideas...
 * [[Call for Contributions]]: If you want to participate to the project
 * [[Ideas of applications]]: You want to code your own app but need inspiration
-* [Projets d'amélioration](../Projets étudiants 2016) (french page): Projects for students or makers
 
 # Useful related links
 * [Pixelated bar](http://www.youtube.com/watch?v=_NEK5YwKGKk)
