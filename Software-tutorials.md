@@ -2,6 +2,13 @@
 ## Introduction
 In this step, we will get familiar with the Arbalet software environment. Although this step generally occurs after having built the table, there is no obligation since the table can be simulated. So if you're still hesitating to buy the components or are waiting for your electronic order to be shipped you can also follow this software guide and start executing applications in simulation. 
 
+## Preliminary notice: version 3.x versus 4.x (aka `master` vs `dev` branches)
+You might have noticed that Arbalet repositories have two branches `master` and `dev` which handles respectively software version 3 and version 4. Version 3 is stable, although various improvements are pushed from time to time.
+
+Version 4 allows more flexibility regarding software. The main difference with v3 is that software v4 is multiprocess. This feature allows running greedy apps (e.g. AI players) on light hardware (e.g. Raspberry Pi) and also fixes a pygame event bug that you might meet on Windows (causing `Arbalet not responding` message) or on MacOS (causing a full crash). Instead of handling all services in a single process, work is dispatched in background server processes, that you must run by adding `--standalone` or `-o` option, e.g. `python -m arbalet.apps.tetris -o`.
+
+If you wanna code or running Windows or MacOS, v4 suits more. It will be merged in master soon after deeper tests on a few Arbalet projects.
+
 ## Install procedure
 ### Windows
 Windows support is still experimental, but main features should work. It requires a bunch of libs and then works similarly than Linux from command line. Here are the instructions: 
@@ -30,7 +37,6 @@ If you are installing Arbalet on a Raspbian (for Raspberry Pi 2 or 3 without usi
 The default configuration considers that you're using the `SPI MOSI (GPIO 10)` pin to connect your LED strips. However you might experience artifacts (flashes) with this technique. You can modify the [configuration file](https://github.com/arbalet-project/arbasdk/tree/master/arbalet/config) to use an Arduino instead, or PWM on `GPIO 18` (WIP, but requires root access).  
 
 ### Other Debian-based distros
-
 
 For other distros connecting to hardware with Arduino, installing these packages from system repositories will make faster and easier the rest of the setup: 
 ```
@@ -91,6 +97,7 @@ All individual applications are located into `arbalet.apps`, other binaries are 
 Arbalet apps can be passed arguments, specific to this app or common to all apps. The latest are:
 * `--hardware` or `-w`: This will cause the SDK trying to connect to the physical table. Pass this argument if your laptop is  directly connected to the table via USB.
 * `--no_gui` or `-ng`: By default a simulated view of the table displays on screen, whether you are connected to the physical table or not. If you do not want such simulation, pass this argument. This is useful to save CPU time or when running headless.
+* (only on v4) `--standalone` or `-o`: Causes the app to also trigger background servers if you're using SDK v4 (i.e. git `dev` branch). This argument is mandatory on v4 in most cases.
 
 The following are common to all apps but less often used:
 * `--config` or `-c`: If you have built a custom table you need to tell the SDK how your table geometry is with a config file. Give a file name to this argument if you do not want to use the default 150 pixels table.
@@ -112,3 +119,4 @@ We start by using Arbalet in an interactive ipython session that helps to unders
 * [1. Getting started](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/1.getting_started.ipynb)
 * [2. Pixels, size and colors](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/2.pixels_size_and_colors.ipynb)
 * [3. Create an Arbapp](https://github.com/arbalet-project/arbadoc/blob/master/notebooks/en/3.create_an_arbapp.ipynb)
+
