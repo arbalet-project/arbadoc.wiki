@@ -17,14 +17,15 @@ These elements can be handled by anyone willing to contribute to the project, an
 # More advanced contributions
 These contributions are more advanced, and althought they are open to anyone, they are more likely to be done by the project's maintainer.
 ## Bugs and Issues
-* [Software] Replace pygame events by `python-sdl2` in event manager + in Lights Hero so that no X instance is needed. Lights Hero isn't able to run on the Pi unless we start X otherwise. Changing event manager will require to update apps also (Tetris, snake reading joystick inputs).
+* [Software] As you might have noticed, there is SDK v3 (master branch) and v4 (dev branch). v4 is on the way but needs more coding and testing: implement the sequencer, check touch keys compatibility, ...
 * [arbasdk/arbapps setup.py] cv2/PIL/midi dependencies: installable via pip?
 
 ## Missing features
 ### High priority and/or short-term
+* [Packaging] A lot of people are requesting help to install v4 (branch dev) on Windows, a self extracting installer would be so nice!
 * [Wiki] Clean/easy installation procedures with a fresh install of each OS.
 * [Software] Centralize X11 events in a shared class of the SDK for non-graphical applications, cf commit 8f9944786315db74180b7f81ca24f062ac18ad4d
-* [Application clss] Allow apps to fade down when receiving SIGTERM or a custom signal SIGUSR1 for smooth loops with the sequencer
+* [Application class] Allow apps to fade down when receiving SIGTERM or a custom signal SIGUSR1 for smooth loops with the sequencer
 * [colors app] Include a step-by-step generator that does not "floatize" colors to avoid crenelating dark colors like [10, 10,0] (+ apply to the --brightness arg somehow?)
 * [Application class] Clean pygame.event collection and sharing in Arbapp 
 * [Arbasim/Arbalink] remove all threading systems from the SDK by requiring a loop in Arbapp (like Arduino setup() loop()). Issue: what about the interactive mode?
