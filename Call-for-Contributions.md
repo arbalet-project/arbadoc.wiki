@@ -27,7 +27,6 @@ These contributions are more advanced, and althought they are open to anyone, th
 * [Software] Centralize X11 events in a shared class of the SDK for non-graphical applications, cf commit 8f9944786315db74180b7f81ca24f062ac18ad4d
 * [Application class] Allow apps to fade down when receiving SIGTERM or a custom signal SIGUSR1 for smooth loops with the sequencer
 * [colors app] Include a step-by-step generator that does not "floatize" colors to avoid crenelating dark colors like [10, 10,0] (+ apply to the --brightness arg somehow?)
-* [Application class] Clean pygame.event collection and sharing in Arbapp 
 * [Arbasim/Arbalink] remove all threading systems from the SDK by requiring a loop in Arbapp (like Arduino setup() loop()). Issue: what about the interactive mode?
 
 ### Low priority and/or long-term
@@ -41,7 +40,7 @@ These contributions are more advanced, and althought they are open to anyone, th
 * [Arbaloop] In some rare cases, it refuses to take into account SIGTERM (the same pygame bug again...?) [Used SIGINT to nicely close apps 704af2bd19d87efa7b6ad9c2d2042af074e45e3c]
 * `[Hardware]` Use the Raspberry Pi's GPIO ports instead of an Arduino connected to a PC, can be made as a new class subclassing [Arbalink](https://github.com/arbalet-project/arbasdk/blob/master/arbalet/core/arbalink.py) (other credit-card computers are also usable...)
 * [Tetris] some touchdowns are detected abnormally in the middle/corner of the grid and not cancelled [dea8468e5f290ca83c55ac8da8846843dd9c2b45]
-* [Arbapixel] Save CPU and memory time for operators __mul__ and other [ae02df5fb5a5d8a7d1c0065ce583cf7abe91a108 Could probably do even better]
+* [Arbapixel] Save CPU and memory time for operators \_\_mul\_\_ and other [ae02df5fb5a5d8a7d1c0065ce583cf7abe91a108 Could probably do even better]
 * [Software] Arbapp: using only the embedded model can lead to some unexpected behaviours when it is currently filled but not yet ready it can be pushed to the table anyway: solution = lock? [b04029fdc14fa486280fe43b79950cdfe267337b]
 * [All apps, especially CDemo] The use of time.sleep() in control loops is **very** sensitive to CPU speed, better control loop? [Example](https://github.com/ros/ros_comm/blob/indigo-devel/clients/rospy/src/rospy/timer.py) [1b24df1aaeb669296befadd9681b788f17e4edb9]
 * [SpectrumAnalyser] Does not start on RPi due to pygame.init() that never returns in this app only [was not pygame.init() but pyaudio.PyAudio(); pip --update pyaudio did the job]
@@ -55,6 +54,7 @@ These contributions are more advanced, and althought they are open to anyone, th
 * Write the "Build your own" wiki page and drawings, some clues for drawings: [Inkscape tracing module 3D->SVG](http://tavmjong.free.fr/INKSCAPE/MANUAL/html/Trace.html)
 * [Arbachar/Arbatext] Think about integrating text display inside the SDK
 * [Spectrum Analyser] compute the max level (= the divider) to scale automatically to weak or loud musics
+* [Application class] Clean pygame.event collection and sharing in Arbapp
 
 ## Self-fixed or unsolvable
 These TODOs have been fixed by 3rd party software updates or are just unsolvable.
